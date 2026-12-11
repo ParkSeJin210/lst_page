@@ -210,6 +210,19 @@
   object-fit: contain;
 }
 
+/* 마우스를 올려서 열린 모달: 마우스 동작을 가로채지 않음 (X 버튼도 없음) */
+.modal--hover {
+  pointer-events: none;
+}
+
+.modal--hover .modal__close {
+  display: none;
+}
+
+.modal--hover .modal__head {
+  padding-right: 0;
+}
+
 /* 모달이 열리면 뒤쪽 페이지 스크롤 막기 (JS가 붙임) */
 body.is-modal-open {
   overflow: hidden;
