@@ -1,0 +1,560 @@
+/* =====================================================
+   style.css
+   공통 스타일 + 헤더 + 메인 배너 + 세계관 스토리
+   색상/간격/글자 크기는 모두 variables.css 의 변수를 사용합니다.
+   (값을 바꾸려면 variables.css 를 수정하세요)
+   ===================================================== */
+
+/* ---------- 0) 이 파일에서만 쓰는 보조 변수 ---------- */
+:root {
+  /* 메인 배너 왼쪽 여백 (Figma 시안: 1920px에서 약 240px) */
+  --hero-side: 15rem;
+  /* 메인 배너 / 스토리 한 장면의 높이 */
+  --hero-height: 55.5rem;
+  --story-height: 62rem;
+}
+@media (max-width: 1024px) {
+  :root {
+    --hero-side: var(--margin-side);
+    --hero-height: 42rem;
+    --story-height: 48rem;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --hero-height: 34rem;
+    --story-height: 36rem;
+  }
+}
+
+/* ---------- 1) 기본 초기화 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--lst-main);
+  color: var(--lst-text);
+  font-family: var(--noto-sans-kr);
+  font-size: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; /* 한글이 단어 단위로 줄바꿈 되도록 */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 키보드로 이동할 때 보이는 포커스 표시 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 2) 공통 컨테이너 ---------- */
+/* 가운데 정렬 + 최대 너비(container-width) 제한 */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + var(--gap-lg) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gap-lg);
+}
+
+/* =====================================================
+   3) 헤더
+   ===================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: var(--white);
+  color: var(--text-primary);
+  transition: box-shadow 0.2s ease;
+}
+
+/* 스크롤을 내리면 JS가 is-scrolled 클래스를 붙입니다 */
+.header.is-scrolled {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* 로고 */
+.header__logo {
+  font-family: var(--noto-serif);
+  font-size: var(--font-header-logo);
+  font-weight: 500;
+  color: #000;
+  letter-spacing: 0.01em;
+}
+
+/* 메뉴 전체 (PC: 가로 배치) */
+.gnb {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2xl);
+}
+
+.gnb__list {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xl);
+}
+
+.gnb__link {
+  font-family: var(--noto-sans-kr);
+  font-size: var(--font-body-sm);
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.gnb__link:hover {
+  color: var(--accent-gold);
+}
+
+/* 현재 페이지 메뉴 (WORLD) */
+.gnb__link.is-active {
+  font-weight: 700;
+  color: #000;
+}
+
+/* GAME START */
+.gnb__start {
+  font-family: var(--noto-serif);
+  font-size: var(--font-header-logo);
+  font-weight: 500;
+  color: #000;
+  transition: color 0.2s ease;
+}
+
+.gnb__start:hover {
+  color: var(--accent-gold);
+}
+
+/* 모바일 메뉴 버튼 (PC/태블릿에서는 숨김) */
+.header__toggle {
+  display: none;
+  position: relative;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.header__toggle-bar {
+  position: absolute;
+  left: 50%;
+  width: var(--lg);
+  height: 2px;
+  background: #000;
+  transform: translateX(-50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.header__toggle-bar:nth-child(1) { top: 35%; }
+.header__toggle-bar:nth-child(2) { top: 50%; }
+.header__toggle-bar:nth-child(3) { top: 65%; }
+
+/* 메뉴가 열렸을 때 햄버거 → X 모양 */
+.header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(1) {
+  top: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+.header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(3) {
+  top: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+/* =====================================================
+   4) 메인 배너 (index.html)
+   ===================================================== */
+.hero {
+  position: relative;
+  min-height: var(--hero-height);
+  overflow: hidden;
+  /* 이미지가 없을 때 보이는 대체 배경 */
+  background: linear-gradient(180deg, #3a5a8a 0%, #1b3556 55%, #0d5a73 100%);
+  color: var(--white);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 이미지 위에 깔리는 어두운 막 (글자가 잘 보이도록) */
+.hero__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 13, 22, 0.35);
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: var(--hero-height);
+  max-width: none;
+  padding-block: 11rem 9rem;
+  padding-left: var(--hero-side);
+  padding-right: var(--gap-lg);
+}
+
+/* 게임 로고 이미지 (이미지가 없으면 글자로 대체됨) */
+.hero__logo {
+  width: min(50rem, 100%);
+  margin-bottom: var(--gap-2xl);
+  font-family: var(--heir-of-light);
+  font-size: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--lst-1750-2);
+}
+
+.hero__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.hero__title {
+  font-family: var(--noto-serif);
+  font-size: var(--font-display);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.hero__sub {
+  margin-top: var(--gap-2xl);
+  font-family: var(--noto-serif);
+  font-size: var(--font-caption-title);
+  font-weight: 400;
+}
+
+.hero__desc {
+  margin-top: var(--gap-lg);
+  font-size: var(--font-body);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* 버튼 (모험 시작하기) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-md);
+  margin-top: var(--gap-2xl);
+  padding: var(--gap-lg) var(--gap-2xl);
+  border-radius: var(--radius-lg);
+  background: var(--lst-1730);
+  color: var(--lst-1730-2);
+  font-size: var(--font-button);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--lst-1750);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* 화살표 아이콘: 호버 시 오른쪽으로 살짝 이동 */
+.btn__icon {
+  width: var(--md);
+  height: var(--md);
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(4px);
+}
+
+/* =====================================================
+   5) 세계관 스토리 (world.html)
+   ===================================================== */
+.story {
+  position: relative;
+  min-height: var(--story-height);
+  overflow: hidden;
+  color: var(--white);
+}
+
+/* 이미지가 없을 때 보이는 장면별 대체 배경 */
+.story--1 { background: linear-gradient(180deg, #14151d 0%, #3a3a42 45%, #0f1118 100%); }
+.story--2 { background: linear-gradient(180deg, #2a2230 0%, #5a463f 50%, #1d1a1c 100%); }
+.story--3 { background: linear-gradient(180deg, #2c2224 0%, #8a4a22 55%, #1b1514 100%); }
+.story--4 { background: linear-gradient(180deg, #151a4a 0%, var(--lst-1780-2) 55%, #0b0d16 100%); }
+.story--5 { background: linear-gradient(180deg, #b9bfd8 0%, #8b6d86 55%, var(--lst-1780) 100%); }
+
+.story__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 아래쪽을 어둡게 눌러 글자가 읽히도록 */
+.story__dim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 13, 22, 0.8) 0%, rgba(11, 13, 22, 0) 45%);
+}
+
+/* 마지막 장면은 위/아래 모두 살짝 어둡게 */
+.story--top .story__dim {
+  background:
+    linear-gradient(to top, rgba(11, 13, 22, 0.7) 0%, rgba(11, 13, 22, 0) 40%),
+    linear-gradient(to bottom, rgba(11, 13, 22, 0.35) 0%, rgba(11, 13, 22, 0) 25%);
+}
+
+/* 글자 묶음: 기본은 아래쪽에 가운데 정렬 */
+.story__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--gap-xl) var(--gap-lg);
+  text-align: center;
+}
+
+.story__title {
+  margin-bottom: var(--gap-2xl);
+  font-size: var(--font-caption-title);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--accent-gold);
+}
+
+.story__text {
+  max-width: 100%;
+  font-size: var(--font-body-xl);
+  font-weight: 700;
+  line-height: 1.6;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* 마지막 장면: 제목은 위, 본문은 아래 */
+.story--top .story__inner {
+  justify-content: space-between;
+  padding-top: var(--96);
+}
+
+.story--top .story__title {
+  margin-bottom: 0;
+}
+
+.story__text--lg {
+  font-size: var(--font-h1);
+  line-height: 1.2;
+}
+
+.story__en {
+  font-family: var(--inter);
+  font-weight: 700;
+}
+
+/* 4번째 장면 오른쪽 위의 작은 LOSTARK 글자 */
+.story__mark {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  z-index: 1;
+  font-family: var(--noto-serif);
+  font-size: var(--font-body-sm);
+  letter-spacing: 0.1em;
+  color: var(--lst-text);
+}
+
+/* =====================================================
+   6) 태블릿 (1024px 이하)
+   ===================================================== */
+@media (max-width: 1024px) {
+  .gnb {
+    gap: var(--gap-xl);
+  }
+
+  .hero__inner {
+    padding-block: 7rem 5rem;
+  }
+
+  .hero__logo {
+    width: min(32rem, 100%);
+  }
+
+  /* 한 줄이 너무 길어지지 않게 직접 넣은 줄바꿈은 무시 */
+  .story__text:not(.story__text--lg) br {
+    display: none;
+  }
+
+  .story__text:not(.story__text--lg) {
+    max-width: 44rem;
+  }
+
+  .story__inner {
+    padding-bottom: var(--gap-3xl);
+  }
+
+  .story--top .story__inner {
+    padding-top: var(--gap-4xl);
+  }
+}
+
+/* =====================================================
+   7) 모바일 (767px 이하)
+   ===================================================== */
+@media (max-width: 767px) {
+  /* 햄버거 버튼 보이기 */
+  .header__toggle {
+    display: block;
+  }
+
+  /* 메뉴는 헤더 아래로 펼쳐지는 패널로 변경 */
+  .gnb {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--gap-lg) var(--margin-side) var(--gap-2xl);
+    background: var(--white);
+    border-top: 1px solid var(--border-default);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  /* JS가 is-open 클래스를 붙이면 보입니다 */
+  .gnb.is-open {
+    display: flex;
+  }
+
+  .gnb__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .gnb__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch);
+    font-size: var(--font-body);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .gnb__start {
+    margin-top: var(--gap-lg);
+    padding: var(--gap-md) 0;
+    border-radius: var(--radius-lg);
+    background: var(--lst-1730);
+    text-align: center;
+    font-size: var(--font-h4);
+  }
+
+  /* 메인 배너 */
+  .hero__inner {
+    padding-block: 3.5rem 3rem;
+    padding-right: var(--margin-side);
+  }
+
+  .hero__logo {
+    width: min(20rem, 100%);
+    margin-bottom: var(--gap-xl);
+  }
+
+  .hero__title {
+    font-size: var(--font-h1);
+  }
+
+  .hero__sub {
+    margin-top: var(--gap-xl);
+    font-size: var(--font-h3);
+  }
+
+  .hero__desc br {
+    display: none;
+  }
+
+  .btn {
+    margin-top: var(--gap-xl);
+    padding: var(--gap-md) var(--gap-xl);
+  }
+
+  /* 스토리 */
+  .story__title {
+    margin-bottom: var(--gap-lg);
+  }
+
+  .story__text {
+    font-size: var(--font-body-sm);
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .story__text--lg {
+    font-size: var(--font-h3);
+    font-weight: 700;
+  }
+
+  .story__inner {
+    padding-bottom: var(--gap-2xl);
+  }
+
+  .story--top .story__inner {
+    padding-top: var(--gap-3xl);
+  }
+
+  .story__mark {
+    right: var(--margin-side);
+  }
+}

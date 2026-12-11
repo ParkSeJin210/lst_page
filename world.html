@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOSTARK | WORLD</title>
+
+  <!-- 구글 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;700&family=Noto+Serif:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== 헤더 영역 (index.html과 동일) ==================== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="index.html" class="header__logo">LOSTARK</a>
+
+      <button class="header__toggle" id="menuToggle" type="button"
+              aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
+        <span class="header__toggle-bar"></span>
+        <span class="header__toggle-bar"></span>
+        <span class="header__toggle-bar"></span>
+      </button>
+
+      <nav class="gnb" id="gnb" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li><a href="world.html" class="gnb__link is-active">WORLD</a></li>
+          <li><a href="#" class="gnb__link">RAID</a></li>
+          <li><a href="#" class="gnb__link">CONTENT</a></li>
+          <li><a href="#" class="gnb__link">CLASS</a></li>
+        </ul>
+        <a href="#" class="gnb__start">GAME START</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      ==================== 세계관 스토리 영역 ====================
+      각 <section class="story">는 한 장면입니다.
+      배경 이미지는 images/ 폴더의 story-1.jpg ~ story-5.jpg 를 사용합니다.
+      글을 바꾸고 싶으면 <h2>(제목)와 <p>(본문)만 수정하세요.
+      story--top 클래스가 붙은 장면은 제목이 위쪽에 놓입니다(마지막 장면).
+    -->
+
+    <!-- 1. 세계의 탄생 -->
+    <section class="story story--1" aria-labelledby="story-title-1">
+      <img class="story__bg" src="images/story-1.jpg" alt="" onerror="this.style.display='none'">
+      <div class="story__dim"></div>
+      <div class="story__inner">
+        <h2 class="story__title" id="story-title-1">세계의 탄생</h2>
+        <p class="story__text">
+          태초의 혼돈 속에서 질서와 빛의 신 루페온은 아크의 힘으로 세상을 창조했다. <br>
+          아크의 힘을 나누어 일곱 신을 탄생시켰고, 각 신은 자신만의 종족과 문명을 만들어 아크라시아에 생명과 문명을 꽃피웠다. <br>
+          하지만 서로 다른 신념과 욕망은 종족 간의 갈등으로 이어졌고, <br>
+          세이크리아가 아크의 힘을 독차지하려 하면서 거대한 전쟁이 시작되었다. <br>
+          세계의 균형이 흐트러지자 신들은 혼돈으로부터 세상을 지키기 위해 강력한 수호자 가디언을 탄생시켰다. <br>
+          그렇게 아크라시아는 신들의 질서와 종족들의 욕망, 그리고 가디언의 수호가 얽힌 새로운 역사를 맞이하게 된다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 세이크리아의 타락과 포튼쿨 전쟁 -->
+    <section class="story story--2" aria-labelledby="story-title-2">
+      <img class="story__bg" src="images/story-2.jpg" alt="" onerror="this.style.display='none'">
+      <div class="story__dim"></div>
+      <div class="story__inner">
+        <h2 class="story__title" id="story-title-2">세이크리아의 타락과 포튼쿨 전쟁</h2>
+        <p class="story__text">
+          아크의 힘을 독차지하려는 세이크리아의 욕망은 점차 타락으로 이어졌고, 결국 아크라시아의 여러 종족을 전쟁의 소용돌이로 몰아넣었다. <br>
+          포튼쿨 전쟁으로 세계의 질서가 무너지고 혼돈의 기운이 퍼져나가자, 오랜 시간 잠들어 있던 가디언들이 다시 깨어나기 시작했다. <br>
+          가디언들은 혼란에 빠진 아크라시아를 지키기 위해 모습을 드러냈으며, <br>
+          이는 훗날 카제로스와 악마 군단이 일으킬 거대한 사슬 전쟁의 서막이 되었다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 사슬전쟁과 새로운 시작 -->
+    <section class="story story--3" aria-labelledby="story-title-3">
+      <img class="story__bg" src="images/story-3.jpg" alt="" onerror="this.style.display='none'">
+      <div class="story__dim"></div>
+      <div class="story__inner">
+        <h2 class="story__title" id="story-title-3">사슬전쟁과 새로운 시작</h2>
+        <p class="story__text">
+          차원의 균열을 넘어 카제로스가 이끄는 악마 군단이 아크라시아를 침공하면서 거대한 사슬전쟁이 시작되었다. <br>
+          이에 에스더들은 가디언들과 힘을 합쳐 악마 군단에 맞섰고, 일곱 개의 아크의 힘으로 카제로스의 육체를 봉인하며 전쟁을 끝냈다. <br>
+          전쟁이 끝난 뒤 가디언들은 다시 깊은 잠에 빠지거나 자취를 감추었고, 아크라시아에는 서서히 평화와 새로운 문명이 자리 잡기 시작했다. <br>
+          그러나 봉인된 카제로스의 위협은 완전히 사라지지 않았고, 다시 혼돈이 다가오자 모험가들은 흩어진 아크의 비밀을 찾아 새로운 여정을 시작하게 된다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 잊혀진 아크, 다가오는 재앙 -->
+    <section class="story story--4" aria-labelledby="story-title-4">
+      <img class="story__bg" src="images/story-4.jpg" alt="" onerror="this.style.display='none'">
+      <div class="story__dim"></div>
+      <!-- 우측 상단의 작은 LOSTARK 워터마크 -->
+      <span class="story__mark" aria-hidden="true">LOSTARK</span>
+      <div class="story__inner">
+        <h2 class="story__title" id="story-title-4">잊혀진 아크, 다가오는 재앙</h2>
+        <p class="story__text">
+          사슬전쟁 이후 오백 년 동안 아크라시아에는 평화가 이어졌고, 대륙의 국가와 문명은 빠르게 발전해 나갔다. <br>
+          오랜 시간이 흐르면서 사람들은 악마와의 전쟁을 잊었고, 세상을 구했던 일곱 개의 아크마저 전설 속 이야기로 남게 되었다. <br>
+          그러나 카제로스의 육체가 봉인된 쿠르잔의 화산이 다시 분화하기 시작하고, 봉인을 묶고 있던 사슬이 느슨해지면서 잠들어 있던 재앙이 다시 고개를 들기 시작했다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 그리고 당신의 이야기 (제목이 위쪽, 본문이 아래쪽) -->
+    <section class="story story--5 story--top" aria-labelledby="story-title-5">
+      <img class="story__bg" src="images/story-5.jpg" alt="" onerror="this.style.display='none'">
+      <div class="story__dim"></div>
+      <div class="story__inner">
+        <h2 class="story__title" id="story-title-5">그리고 당신의 이야기</h2>
+        <p class="story__text story__text--lg">
+          그리고..바로 여러분들의 시대 <br>
+          당신이 만들어 가는 이야기. <br>
+          로스트아크. <br>
+          <span class="story__en">FOR ALL RPG FANS</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

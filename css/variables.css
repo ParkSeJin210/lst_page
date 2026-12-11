@@ -1,0 +1,191 @@
+/* =====================================================
+   variables.css
+   Figma Variables(Modes)를 CSS 변수로 옮긴 파일입니다.
+   - 기본(:root)          = Desktop (1920px 기준)
+   - @media 1024px 이하   = Tablet  (768px 기준)
+   - @media 767px 이하    = Mobile  (390px 기준)
+   값을 바꾸고 싶으면 이 파일만 수정하면 전체 사이트에 반영됩니다.
+   ===================================================== */
+
+/* ---------- 1) Desktop (기본값) ---------- */
+:root {
+  /* 색상 */
+  --lst-1730: #fff0d8;
+  --lst-1730-2: #482024;
+  --lst-1730-3: #482024;
+  --lst-1730-4: #6c1820;
+  --lst-1740: #e65b58;
+  --lst-1740-2: #c94345;
+  --lst-1740-3: #e7dde4;
+  --lst-1740-4: #ff6969;
+  --lst-1750: #f3dca9;
+  --lst-1750-2: #e6c47f;
+  --lst-1750-3: #f1e7d5;
+  --lst-1750-4: #f4d18c;
+  --lst-1780: #30243f;
+  --lst-1780-2: #665078;
+  --lst-1780-3: #403b48;
+  --lst-1780-4: #8b315c;
+  --lst-main: #0b0d16;
+  --lst-text: #f0ede5;
+  --lst-accent: #637fae;
+  --lst-point: #c6a56b;
+  --lst-sub: #171e30;
+  --white: #ffffff;
+  --accent-gold: #c6a46a;
+  --bg-base: #f7f5ef;
+  --bg-surface: #eaede5;
+  --border-default: #e5e3dc;
+  --primary-green: #203f32;
+  --primary-hover: #315847;
+  --text-primary: #333b35;
+  --text-secondary: #747873;
+
+  /* 아이콘 크기 */
+  --sm: 1rem;
+  --md: 1.25rem;
+  --lg: 1.5rem;
+  --xl: 2rem;
+  --touch: 2.75rem;
+
+  /* 레이아웃 */
+  --container-width: 80rem;
+  --gap-xs: 0.25rem;
+  --gap-sm: 0.5rem;
+  --gap-md: 1rem;
+  --gap-lg: 1.5rem;
+  --gap-xl: 2rem;
+  --gap-2xl: 3rem;
+  --gap-3xl: 4rem;
+  --gap-4xl: 5rem;
+  --margin-side: 20rem;
+  --screen-width: 120rem;
+  --section-spacing: 7.5rem;
+
+  /* 간격(Spacing) / 라운드 */
+  --4: 0.25rem;
+  --8: 0.5rem;
+  --12: 0.75rem;
+  --14: 0.875rem;
+  --16: 1rem;
+  --18: 1.125rem;
+  --24: 1.5rem;
+  --28: 1.75rem;
+  --32: 2rem;
+  --36: 2.25rem;
+  --48: 3rem;
+  --64: 4rem;
+  --96: 6rem;
+  --radius-xs: var(--4);
+  --radius-md: var(--8);
+  --radius-lg: var(--12);
+  --radius-xl: var(--16);
+  --radius-2xl: var(--24);
+  --radius-full: 62.4375rem;
+
+  /* 글자 크기(Typography) */
+  --font-caption: 0.75rem;
+  --font-body-sm: 0.875rem;
+  --font-body: 1rem;
+  --font-button: 1rem;
+  --font-body-xl: 1.125rem;
+  --font-body-lg: 1.25rem;
+  --font-h4: 1.5rem;
+  --font-h3: 1.75rem;
+  --font-header-logo: 2rem;
+  --font-h2: 2.25rem;
+  --font-caption-title: 2.5rem;
+  --font-h1: 3rem;
+  --font-display: 4rem;
+
+  /* 폰트 패밀리 (Figma의 font 변수 + 대체 폰트) */
+  --heir-of-light: "Heir of Light", "Noto Serif KR", serif;
+  --inter: "Inter", sans-serif;
+  --noto-sans-kr: "Noto Sans KR", sans-serif;
+  --noto-serif: "Noto Serif", "Noto Serif KR", serif;
+
+  /* 헤더 높이 (Figma 시안: 1920px 기준 약 106px) */
+  --header-height: 6.625rem;
+}
+
+/* ---------- 2) Tablet (768px 시안) ---------- */
+@media (max-width: 1024px) {
+  :root {
+    /* 태블릿에서만 달라지는 색상 */
+    --primary-green: #203f32b2;
+
+    --xl: 1.75rem;
+
+    --container-width: 44rem;
+    --gap-lg: 1.25rem;
+    --gap-xl: 1.5rem;
+    --gap-2xl: 2rem;
+    --gap-3xl: 3rem;
+    --gap-4xl: 4rem;
+    --margin-side: 2.5rem;
+    --screen-width: 48rem;
+    --section-spacing: 5rem;
+
+    --4: 0.1875rem;
+    --24: 1.25rem;
+    --28: 1.25rem;
+    --radius-xl: var(--14);
+    --radius-2xl: 1.25rem;
+
+    --font-body-xl: 1rem;
+    --font-body-lg: 1.125rem;
+    --font-h4: 1.375rem;
+    --font-h3: 1.5rem;
+    --font-header-logo: 1.5rem;
+    --font-caption-title: 2.25rem;
+    --font-h1: 2.5rem;
+    --font-display: 3.25rem;
+
+    --header-height: 4.5rem;
+  }
+}
+
+/* ---------- 3) Mobile (390px 시안) ---------- */
+@media (max-width: 767px) {
+  :root {
+    /* 모바일에서만 달라지는 색상 */
+    --primary-green: #203f3299;
+
+    --md: 1.125rem;
+    --xl: 1.5rem;
+    --touch: 3rem;
+
+    --container-width: 22.375rem;
+    --gap-md: 0.75rem;
+    --gap-lg: 1rem;
+    --gap-xl: 1.25rem;
+    --gap-2xl: 1.5rem;
+    --gap-3xl: 2rem;
+    --gap-4xl: 2.5rem;
+    --margin-side: 1rem;
+    --screen-width: 24.375rem;
+    --section-spacing: 3rem;
+
+    --4: 0.125rem;
+    --24: 1.25rem;
+    --28: 1.5rem;
+    --radius-lg: 0.625rem;
+    --radius-xl: var(--12);
+    --radius-2xl: var(--16);
+
+    --font-body-sm: 0.8125rem;
+    --font-body-xl: 0.875rem;
+    --font-button: 0.875rem;
+    --font-body: 0.9375rem;
+    --font-body-lg: 1.125rem;
+    --font-h4: 1.25rem;
+    --font-h3: 1.375rem;
+    --font-h2: 1.75rem;
+    --font-header-logo: 1.75rem;
+    --font-caption-title: 2rem;
+    --font-h1: 2rem;
+    --font-display: 2.25rem;
+
+    --header-height: 3.5rem;
+  }
+}
