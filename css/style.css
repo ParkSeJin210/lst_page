@@ -65,7 +65,9 @@ ul {
   list-style: none;
 }
 
-h1, h2, p {
+h1,
+h2,
+p {
   margin: 0;
 }
 
@@ -185,11 +187,19 @@ button:focus-visible {
   height: 2px;
   background: #000;
   transform: translateX(-50%);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
-.header__toggle-bar:nth-child(1) { top: 35%; }
-.header__toggle-bar:nth-child(2) { top: 50%; }
-.header__toggle-bar:nth-child(3) { top: 65%; }
+.header__toggle-bar:nth-child(1) {
+  top: 35%;
+}
+.header__toggle-bar:nth-child(2) {
+  top: 50%;
+}
+.header__toggle-bar:nth-child(3) {
+  top: 65%;
+}
 
 /* 메뉴가 열렸을 때 햄버거 → X 모양 */
 .header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(1) {
@@ -292,7 +302,9 @@ button:focus-visible {
   background: var(--lst-1730);
   color: var(--lst-1730-2);
   font-size: var(--font-button);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn:hover {
@@ -326,11 +338,31 @@ button:focus-visible {
 }
 
 /* 이미지가 없을 때 보이는 장면별 대체 배경 */
-.story--1 { background: linear-gradient(180deg, #14151d 0%, #3a3a42 45%, #0f1118 100%); }
-.story--2 { background: linear-gradient(180deg, #2a2230 0%, #5a463f 50%, #1d1a1c 100%); }
-.story--3 { background: linear-gradient(180deg, #2c2224 0%, #8a4a22 55%, #1b1514 100%); }
-.story--4 { background: linear-gradient(180deg, #151a4a 0%, var(--lst-1780-2) 55%, #0b0d16 100%); }
-.story--5 { background: linear-gradient(180deg, #b9bfd8 0%, #8b6d86 55%, var(--lst-1780) 100%); }
+.story--1 {
+  background: linear-gradient(180deg, #14151d 0%, #3a3a42 45%, #0f1118 100%);
+}
+.story--2 {
+  background: linear-gradient(180deg, #2a2230 0%, #5a463f 50%, #1d1a1c 100%);
+}
+.story--3 {
+  background: linear-gradient(180deg, #2c2224 0%, #8a4a22 55%, #1b1514 100%);
+}
+.story--4 {
+  background: linear-gradient(
+    180deg,
+    #151a4a 0%,
+    var(--lst-1780-2) 55%,
+    #0b0d16 100%
+  );
+}
+.story--5 {
+  background: linear-gradient(
+    180deg,
+    #b9bfd8 0%,
+    #8b6d86 55%,
+    var(--lst-1780) 100%
+  );
+}
 
 .story__bg {
   position: absolute;
@@ -344,14 +376,22 @@ button:focus-visible {
 .story__dim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(11, 13, 22, 0.8) 0%, rgba(11, 13, 22, 0) 45%);
+  background: linear-gradient(
+    to top,
+    rgba(11, 13, 22, 0.8) 0%,
+    rgba(11, 13, 22, 0) 45%
+  );
 }
 
 /* 마지막 장면은 위/아래 모두 살짝 어둡게 */
 .story--top .story__dim {
   background:
     linear-gradient(to top, rgba(11, 13, 22, 0.7) 0%, rgba(11, 13, 22, 0) 40%),
-    linear-gradient(to bottom, rgba(11, 13, 22, 0.35) 0%, rgba(11, 13, 22, 0) 25%);
+    linear-gradient(
+      to bottom,
+      rgba(11, 13, 22, 0.35) 0%,
+      rgba(11, 13, 22, 0) 25%
+    );
 }
 
 /* 글자 묶음: 기본은 아래쪽에 가운데 정렬 */

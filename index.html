@@ -1,81 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LOSTARK | 새로운 운명이 깨어나는 곳</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOSTARK | 새로운 운명이 깨어나는 곳</title>
 
-  <!-- 구글 폰트: Noto Sans KR / Noto Serif / Noto Serif KR / Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;700&family=Noto+Serif:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 구글 폰트: Noto Sans KR / Noto Serif / Noto Serif KR / Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;700&family=Noto+Serif:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- CSS: 변수 → 공통/레이아웃 순서로 불러옵니다 -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+    <!-- CSS: 변수 → 공통/레이아웃 순서로 불러옵니다 -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ==================== 헤더 영역 ==================== -->
+    <header class="header" id="header">
+      <div class="header__inner container">
+        <!-- 로고 -->
+        <a href="index.html" class="header__logo">LOSTARK</a>
 
-  <!-- ==================== 헤더 영역 ==================== -->
-  <header class="header" id="header">
-    <div class="header__inner container">
-      <!-- 로고 -->
-      <a href="index.html" class="header__logo">LOSTARK</a>
+        <!-- 모바일 메뉴 버튼 (PC/태블릿에서는 숨김) -->
+        <button
+          class="header__toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="gnb"
+        >
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
 
-      <!-- 모바일 메뉴 버튼 (PC/태블릿에서는 숨김) -->
-      <button class="header__toggle" id="menuToggle" type="button"
-              aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
-        <span class="header__toggle-bar"></span>
-        <span class="header__toggle-bar"></span>
-        <span class="header__toggle-bar"></span>
-      </button>
-
-      <!-- 메뉴 (모바일에서는 버튼을 누르면 펼쳐짐) -->
-      <nav class="gnb" id="gnb" aria-label="주요 메뉴">
-        <ul class="gnb__list">
-          <li><a href="world.html" class="gnb__link is-active">WORLD</a></li>
-          <li><a href="#" class="gnb__link">RAID</a></li>
-          <li><a href="#" class="gnb__link">CONTENT</a></li>
-          <li><a href="#" class="gnb__link">CLASS</a></li>
-        </ul>
-        <a href="#" class="gnb__start">GAME START</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ==================== 메인 배너(히어로) 영역 ==================== -->
-    <section class="hero" aria-label="메인 배너">
-      <!-- 배경 이미지: images/hero-bg.jpg 파일을 넣어주세요 -->
-      <img class="hero__bg" src="images/hero-bg.jpg" alt="" onerror="this.style.display='none'">
-      <!-- 이미지 위에 어둡게 깔리는 막 -->
-      <div class="hero__dim"></div>
-
-      <div class="hero__inner container">
-        <!-- 게임 로고 이미지: images/logo-lostark.png (없으면 글자로 대체) -->
-        <h1 class="hero__logo">
-          <img src="images/logo-lostark.png" alt="LOSTARK"
-               onerror="this.replaceWith(document.createTextNode('LOSTARK'))">
-        </h1>
-
-        <p class="hero__title">새로운 운명이 깨어나는 곳</p>
-        <p class="hero__sub">모험은 지금부터 시작된다.</p>
-        <p class="hero__desc">
-          아크라시아에 펼쳐진 광활한 세계와 수많은 운명. <br>
-          숨겨진 이야기와 마주하고, 강력한 적들과 맞서며 로스트아크만의 끝없이 펼쳐지는 모험을 경험하세요.
-        </p>
-
-        <!-- 버튼: 호버 시 살짝 밝아지고 화살표가 이동합니다 -->
-        <a href="world.html" class="btn">
-          <span>모험 시작하기</span>
-          <svg class="btn__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <!-- 메뉴 (모바일에서는 버튼을 누르면 펼쳐짐) -->
+        <nav class="gnb" id="gnb" aria-label="주요 메뉴">
+          <ul class="gnb__list">
+            <li><a href="world.html" class="gnb__link is-active">WORLD</a></li>
+            <li><a href="raid.html" class="gnb__link">RAID</a></li>
+            <li><a href="content.html" class="gnb__link">CONTENT</a></li>
+            <li><a href="#" class="gnb__link">CLASS</a></li>
+          </ul>
+          <a href="#" class="gnb__start">GAME START</a>
+        </nav>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <script src="js/main.js"></script>
-</body>
+    <main>
+      <!-- ==================== 메인 배너(히어로) 영역 ==================== -->
+      <section class="hero" aria-label="메인 배너">
+        <!-- 배경 이미지: images/hero-bg.jpg 파일을 넣어주세요 -->
+        <img
+          class="hero__bg"
+          src="images/hero-bg.jpg"
+          alt=""
+          onerror="this.style.display = 'none'"
+        />
+        <!-- 이미지 위에 어둡게 깔리는 막 -->
+        <div class="hero__dim"></div>
+
+        <div class="hero__inner container">
+          <!-- 게임 로고 이미지: images/logo-lostark.png (없으면 글자로 대체) -->
+          <!-- <h1 class="hero__logo">
+            <img
+              src="images/logo-lostark.png"
+              alt="LOSTARK"
+              onerror="this.replaceWith(document.createTextNode('LOSTARK'))"
+            />
+          </h1> -->
+
+          <p class="hero__title">새로운 운명이 깨어나는 곳</p>
+          <p class="hero__sub">모험은 지금부터 시작된다.</p>
+          <p class="hero__desc">
+            아크라시아에 펼쳐진 광활한 세계와 수많은 운명. <br />
+            숨겨진 이야기와 마주하고, 강력한 적들과 맞서며 로스트아크만의 끝없이
+            펼쳐지는 모험을 경험하세요.
+          </p>
+
+          <!-- 버튼: 호버 시 살짝 밝아지고 화살표가 이동합니다 -->
+          <a href="world.html" class="btn">
+            <span>모험 시작하기</span>
+            <svg
+              class="btn__icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path
+                d="M9 5l7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>

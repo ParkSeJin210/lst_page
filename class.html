@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOSTARK | CLASS</title>
+
+    <!-- 구글 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;700&family=Noto+Serif:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS: 변수 → 공통 → CLASS 페이지 전용 -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/class.css" />
+  </head>
+  <body>
+    <!-- ==================== 헤더 영역 (다른 페이지와 동일) ==================== -->
+    <header class="header" id="header">
+      <div class="header__inner container">
+        <a href="index.html" class="header__logo">LOSTARK</a>
+
+        <button
+          class="header__toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="gnb"
+        >
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
+
+        <nav class="gnb" id="gnb" aria-label="주요 메뉴">
+          <ul class="gnb__list">
+            <li><a href="world.html" class="gnb__link is-active">WORLD</a></li>
+            <li><a href="#" class="gnb__link">RAID</a></li>
+            <li><a href="#" class="gnb__link">CONTENT</a></li>
+            <li><a href="class.html" class="gnb__link">CLASS</a></li>
+          </ul>
+          <a href="#" class="gnb__start">GAME START</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!--
+      ==================== 직업 선택 그리드 ====================
+      타일 하나 = 직업 하나입니다. (총 12개)
+      data-class 값이 js/class.js 의 CLASS_DATA 키와 같아야 모달에 내용이 나옵니다.
+      - 타일을 클릭하면 해당 직업 설명이 모달로 열립니다.
+      - 마지막 타일(스페셜리스트 남)은 세로로 길게(2줄) 차지합니다. (class-tile--tall)
+    -->
+      <section class="class-grid" aria-label="직업 목록">
+        <button type="button" class="class-tile" data-class="warrior-m">
+          <img
+            class="class-tile__bg"
+            src="images/warrior-m.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-warrior-m.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">전사 (남)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="warrior-f">
+          <img
+            class="class-tile__bg"
+            src="images/warrior-f.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-warrior-f.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">전사 (여)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="fighter-m">
+          <img
+            class="class-tile__bg"
+            src="images/class/fighter-m.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-fighter-m.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">무도가 (남)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="fighter-f">
+          <img
+            class="class-tile__bg"
+            src="images/class/fighter-f.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-fighter-f.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">무도가 (여)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="assassin">
+          <img
+            class="class-tile__bg"
+            src="images/class/assassin.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-assassin.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">암살자</span>
+          </span>
+        </button>
+
+        <!-- 세로로 긴 타일 -->
+        <button
+          type="button"
+          class="class-tile class-tile--tall"
+          data-class="specialist-m"
+        >
+          <img
+            class="class-tile__bg"
+            src="images/class/specialist-m.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-specialist-m.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">스페셜리스트 (남)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="hunter-m">
+          <img
+            class="class-tile__bg"
+            src="images/class/hunter-m.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-hunter-m.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">헌터 (남)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="hunter-f">
+          <img
+            class="class-tile__bg"
+            src="images/class/hunter-f.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-hunter-f.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">헌터 (여)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="specialist-f">
+          <img
+            class="class-tile__bg"
+            src="images/class/specialist-f.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-specialist-f.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">스페셜리스트 (여)</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="mage">
+          <img
+            class="class-tile__bg"
+            src="images/class/mage.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-mage.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">마법사</span>
+          </span>
+        </button>
+
+        <button type="button" class="class-tile" data-class="guardian-knight">
+          <img
+            class="class-tile__bg"
+            src="images/class/guardian-knight.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <span class="class-tile__info">
+            <img
+              class="class-tile__icon"
+              src="images/class/icon-guardian-knight.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+            <span class="class-tile__name">가디언나이트</span>
+          </span>
+        </button>
+      </section>
+    </main>
+
+    <!--
+    ==================== 직업 설명 모달 ====================
+    비어 있는 틀입니다. 타일을 누르면 js/class.js 가 내용을 채우고 보여줍니다.
+    닫기: X 버튼 / 바깥(어두운 영역) 클릭 / ESC 키
+  -->
+    <div class="modal" id="classModal" hidden>
+      <div class="modal__overlay" data-close></div>
+
+      <div
+        class="modal__card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button type="button" class="modal__close" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="modal__head">
+          <img
+            class="modal__icon"
+            id="modalIcon"
+            src=""
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <h2 class="modal__title" id="modalTitle"></h2>
+        </div>
+
+        <p class="modal__desc" id="modalDesc"></p>
+
+        <!-- 전직(세부 직업) 아이콘 목록 -->
+        <ul class="modal__subs" id="modalSubs"></ul>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/class.js"></script>
+  </body>
+</html>

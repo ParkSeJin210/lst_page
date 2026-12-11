@@ -1,0 +1,296 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Cinzel:wght@500;600&display=swap");
+
+/* 기본 디자인 변수 */
+:root {
+  --lst-main: #08090d;
+  --lst-text: #f0ede5;
+  --lst-point: #c6a56b;
+  --lst-red: #d94e55;
+  --white: #fff;
+  --header-height: 74px;
+  --content-width: 1440px;
+  --side-padding: clamp(18px, 5vw, 72px);
+  --section-gap: clamp(54px, 8vw, 120px);
+  --font-logo: "Cinzel", Georgia, serif;
+  --font-body: "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+body {
+  margin: 0;
+  background: var(--lst-main);
+  color: var(--lst-text);
+  font-family: var(--font-body);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 헤더 */
+.site-header {
+  height: var(--header-height);
+  width: 100%;
+  padding: 0 var(--side-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  color: #111;
+  position: relative;
+  z-index: 20;
+}
+.logo {
+  font-family: var(--font-logo);
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.1vw, 34px);
+}
+.main-nav a {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+.main-nav a:hover,
+.main-nav a.active {
+  color: #9a7440;
+}
+.main-nav .game-start {
+  font-family: var(--font-logo);
+  font-size: 21px;
+  margin-left: 8px;
+}
+.menu-toggle {
+  display: none;
+}
+
+/* 상단 보스 카드 */
+.raid-list {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  background: #09090d;
+}
+.boss-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: min(53vw, 660px);
+  max-height: 720px;
+}
+.boss-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #17151a;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.boss-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.35s ease;
+}
+.boss-card::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  pointer-events: none;
+}
+.boss-card:hover img {
+  transform: scale(1.035);
+  filter: brightness(1.08);
+}
+.boss-card-title {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 10%;
+  width: 90%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: clamp(15px, 1.2vw, 22px);
+  line-height: 1.55;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.accent-red {
+  color: #ef7379;
+}
+.muted {
+  color: #c9c4d8;
+}
+
+/* 보스별 소개 이미지 */
+.boss-section {
+  width: 100%;
+  max-width: 1920px;
+  margin: var(--section-gap) auto;
+  background: #09090d;
+  scroll-margin-top: calc(var(--header-height) + 18px);
+}
+.boss-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 푸터 */
+.site-footer {
+  min-height: 150px;
+  padding: 34px var(--side-padding);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: #777;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.back-top {
+  color: var(--lst-point);
+}
+
+/* 태블릿 */
+@media (max-width: 900px) {
+  :root {
+    --header-height: 64px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  .main-nav {
+    gap: 16px;
+  }
+  .main-nav a {
+    font-size: 10px;
+  }
+  .main-nav .game-start {
+    font-size: 17px;
+  }
+  .boss-grid {
+    min-height: 560px;
+  }
+  .boss-card img {
+    min-height: 560px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  :root {
+    --header-height: 58px;
+    --side-padding: 18px;
+    --section-gap: 38px;
+  }
+  .site-header {
+    padding-inline: var(--side-padding);
+  }
+  .logo {
+    font-size: 18px;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 10px 8px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    height: 1px;
+    width: 100%;
+    background: #111;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    padding: 20px var(--side-padding) 24px;
+    background: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+  }
+  .main-nav.is-open {
+    display: flex;
+  }
+  .main-nav a {
+    font-size: 12px;
+  }
+  .main-nav .game-start {
+    font-size: 18px;
+    margin: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .boss-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+  }
+  .boss-card {
+    aspect-ratio: 0.72;
+  }
+  .boss-card img {
+    min-height: 0;
+  }
+  .boss-card-title {
+    bottom: 8%;
+    font-size: 14px;
+  }
+  .boss-section {
+    margin-block: 30px;
+  }
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

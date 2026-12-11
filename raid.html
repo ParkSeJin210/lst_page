@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090d" />
+    <title>LOSTARK | RAID</title>
+    <link rel="stylesheet" href="css/raid.css" />
+  </head>
+  <body>
+    <!-- 상단 고정 내비게이션 -->
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="로스트아크 메인">LOSTARK</a>
+      <nav class="main-nav" aria-label="메인 메뉴">
+        <a href="#raid-list" class="active">WORLD</a>
+        <a href="#kazeros">RAID</a>
+        <a href="#kazeros">CONTENT</a>
+        <a href="#raid-list">CLASS</a>
+        <a
+          class="game-start"
+          href="https://lostark.game.onstove.com/"
+          target="_blank"
+          rel="noopener"
+          >GAME START</a
+        >
+      </nav>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <!-- 보스 선택 영역 -->
+      <section class="raid-list" id="raid-list" aria-label="레이드 보스 선택">
+        <div class="boss-grid">
+          <a
+            class="boss-card"
+            href="#kazeros"
+            aria-label="카제로스 레이드 소개"
+          >
+            <img src="images/boss-card-1.jpg" alt="카제로스 이미지" />
+            <span class="boss-card-title">종막<br />최후의 날</span>
+          </a>
+          <a class="boss-card" href="#serka" aria-label="세르카 레이드 소개">
+            <img src="images/boss-card-2.jpg" alt="고통의 마녀 세르카 이미지" />
+            <span class="boss-card-title accent-red"
+              >고통의 마녀<br />세르카</span
+            >
+          </a>
+          <a
+            class="boss-card"
+            href="#arsenos"
+            aria-label="아르세노스 레이드 소개"
+          >
+            <img
+              src="images/boss-card-3.jpg"
+              alt="지평의 성당 아르세노스 이미지"
+            />
+            <span class="boss-card-title">지평의 성당</span>
+          </a>
+          <a
+            class="boss-card"
+            href="#belgarth"
+            aria-label="벨가르틴 레이드 소개"
+          >
+            <img
+              src="images/boss-card-4.jpg"
+              alt="죽음의 계율자 벨가르틴 이미지"
+            />
+            <span class="boss-card-title muted"
+              >죽음의 계율자<br />벨가르틴</span
+            >
+          </a>
+        </div>
+      </section>
+
+      <!-- 각 보스 소개: 원본 시안의 패널 이미지를 유지 -->
+      <section class="boss-section" id="kazeros" aria-label="카제로스 소개">
+        <img
+          src="images/kazeros-reference.jpg"
+          alt="심연의 군주 대악마 카제로스 레이드 소개와 플레이 장면"
+        />
+      </section>
+      <section class="boss-section" id="serka" aria-label="세르카 소개">
+        <img
+          src="images/serka-reference.jpg"
+          alt="고통의 마녀 세르카 레이드 소개와 플레이 장면"
+        />
+      </section>
+      <section class="boss-section" id="arsenos" aria-label="아르세노스 소개">
+        <img
+          src="images/arsenos-reference.jpg"
+          alt="황혼의 대주교 아르세노스 레이드 소개와 플레이 장면"
+        />
+      </section>
+      <section class="boss-section" id="belgarth" aria-label="벨가르딘 소개">
+        <img
+          src="images/belgarth-reference.jpg"
+          alt="죽음의 계율자 벨가르딘 레이드 소개와 플레이 장면"
+        />
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+      <span>LOSTARK RAID</span>
+      <span>© Smilegate RPG. Fan-made landing page concept.</span>
+    </footer>
+    <script src="js/raid.js"></script>
+  </body>
+</html>

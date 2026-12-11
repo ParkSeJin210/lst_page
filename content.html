@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10111a" />
+    <title>LOSTARK | CONTENT</title>
+    <link rel="stylesheet" href="css/content.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="LOSTARK 메인">LOSTARK</a>
+      <nav class="main-nav" aria-label="메인 메뉴">
+        <a href="#world">WORLD</a>
+        <a href="#raid-content" class="active">RAID</a>
+        <a href="#core-content">CONTENT</a>
+        <a href="#class">CLASS</a>
+        <a
+          class="game-start"
+          href="https://lostark.game.onstove.com/"
+          target="_blank"
+          rel="noopener"
+          >GAME START</a
+        >
+      </nav>
+      <button
+        class="menu-toggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        type="button"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main class="content-page">
+      <section class="content-guide" id="raid-content">
+        <div class="section-inner">
+          <h1>콘텐츠 길잡이</h1>
+          <div class="category-row">
+            <h2>엔드 콘텐츠</h2>
+            <div class="tabs" role="tablist" aria-label="엔드 콘텐츠 종류">
+              <button
+                class="tab"
+                role="tab"
+                id="tab-shadow"
+                aria-selected="true"
+                aria-controls="panel-end"
+                data-tab="0"
+              >
+                그림자 레이드
+              </button>
+              <button
+                class="tab"
+                role="tab"
+                id="tab-kazeros"
+                aria-selected="false"
+                aria-controls="panel-end"
+                data-tab="1"
+              >
+                카제로스 레이드
+              </button>
+              <button
+                class="tab"
+                role="tab"
+                id="tab-legion"
+                aria-selected="false"
+                aria-controls="panel-end"
+                data-tab="2"
+              >
+                군단장 레이드
+              </button>
+              <button
+                class="tab"
+                role="tab"
+                id="tab-abyss"
+                aria-selected="false"
+                aria-controls="panel-end"
+                data-tab="3"
+              >
+                어비스 던전
+              </button>
+            </div>
+          </div>
+          <div
+            class="end-panel"
+            id="panel-end"
+            role="tabpanel"
+            aria-labelledby="tab-shadow"
+          >
+            <div class="end-cards" id="end-cards" aria-live="polite"></div>
+          </div>
+
+          <div class="core-heading" id="core-content">핵심 콘텐츠</div>
+          <div class="core-cards">
+            <a class="core-card" href="#core-content">
+              <img src="images/core-1.jpg" alt="혼돈의 균열" />
+              <span>혼돈의 균열</span>
+            </a>
+            <a class="core-card" href="#core-content">
+              <img src="images/core-2.jpg" alt="가디언 토벌" />
+              <span>가디언 토벌</span>
+            </a>
+            <a class="core-card" href="#core-content">
+              <img src="images/core-3.jpg" alt="원정 콘텐츠" />
+              <span>원정 / 증명 / 지옥</span>
+            </a>
+            <a class="core-card" href="#core-content">
+              <img src="images/core-4.jpg" alt="필드 콘텐츠" />
+              <span>필드 모험 콘텐츠</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-logo">LOSTARK</span>
+      <span>LOSTARK CONTENT GUIDE · FAN-MADE DESIGN</span>
+      <a href="#">TOP ↑</a>
+    </footer>
+    <script src="js/content.js"></script>
+  </body>
+</html>
