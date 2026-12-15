@@ -366,6 +366,7 @@ body.is-modal-open { overflow: hidden; }
 /* ---------- 5. 레이드별 색상 ---------- */
 /* 각 레이드에 쓰는 색을 변수로 묶어서 한 번에 바꿀 수 있게 했습니다 */
 .raid--kazeros {
+  --boss-x: 52%;                /* 모바일에서 보스 얼굴이 보이는 가로 위치 */
   --raid-bg: #5a1a1c;
   --raid-title: var(--lst-1730);
   --raid-sub: var(--lst-1730);
@@ -375,6 +376,7 @@ body.is-modal-open { overflow: hidden; }
   --raid-shadow: 0 2px 8px rgba(40, 6, 8, 0.8);
 }
 .raid--serka {
+  --boss-x: 66%;                /* 모바일에서 보스 얼굴이 보이는 가로 위치 */
   --raid-bg: #141b2e;
   --raid-title: var(--lst-1740);
   --raid-sub: var(--lst-1740);
@@ -384,6 +386,7 @@ body.is-modal-open { overflow: hidden; }
   --raid-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 .raid--arsenos {
+  --boss-x: 60%;                /* 모바일에서 보스 얼굴이 보이는 가로 위치 */
   --raid-bg: #3a2c1c;
   --raid-title: var(--lst-1750-2);
   --raid-sub: var(--lst-1750-4);
@@ -394,16 +397,23 @@ body.is-modal-open { overflow: hidden; }
 }
 .raid--belgardin {
   --hero-h: 50vw;               /* 벨가르딘 보스 사진은 2:1 비율 (2560×1280) */
-  --raid-bg: #b9bdc9;
-  --raid-title: var(--lst-1780);
-  --raid-sub: var(--lst-1780);
-  --raid-text: var(--lst-1780);     /* 본문을 더 진한 보라로 */
-  --raid-quote: var(--lst-1780);
-  --raid-em: #d40000;
-  /* 글씨 테두리에 흰 빛을 둘러서 배경과 분리 */
-  --raid-shadow: 0 0 2px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.9);
-  /* ★ 글 뒤 밝은 빛 : 가운데는 진하고 바깥으로 갈수록 투명해짐 (숫자가 클수록 진함) */
-  --raid-panel: radial-gradient(ellipse at center, rgba(247, 245, 239, 0.8) 0%, rgba(247, 245, 239, 0.6) 50%, rgba(247, 245, 239, 0) 75%);
+  --raid-bg: #1b1822;           /* 사진이 없을 때 · 모바일 글 영역 배경색 */
+  --raid-title: #cdb8f2;        /* 연보라 (Figma 변수에 없는 값) */
+  --raid-sub: #e3d9f5;
+  --raid-text: var(--lst-text);
+  --raid-quote: #e3d9f5;
+  --raid-em: #ff5d5d;
+  --raid-shadow: 0 2px 8px rgba(10, 6, 20, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
+  --boss-x: 78%;                /* 모바일에서 보스 얼굴이 보이는 가로 위치 */
+}
+
+/* 벨가르딘 배경은 왼쪽이 밝아서, 글이 있는 왼쪽만 살짝 어둡게 깔아 줌 (안개처럼 뭉치지 않게 화면 전체에 부드럽게) */
+.raid--belgardin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(11, 13, 22, 0.6) 0%, rgba(11, 13, 22, 0.35) 40%, rgba(11, 13, 22, 0) 62%);
 }
 
 /* 벨가르딘 본문 글씨를 조금 더 굵게 */
@@ -433,7 +443,6 @@ body.is-modal-open { overflow: hidden; }
     inset: 0;
     background: rgba(11, 13, 22, 0.45);
   }
-  .raid--belgardin::before { background: rgba(247, 245, 239, 0.55); }
 
   .raid__levels { flex-wrap: wrap; }
   .raid { --level-size: 8rem; }
@@ -455,9 +464,31 @@ body.is-modal-open { overflow: hidden; }
   .raid-intro__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .raid-intro__link { aspect-ratio: 3 / 4; }
   .raid-intro__name { font-size: var(--font-h4); bottom: 8%; }
+  /* 벨가르딘 이름 : 보라 배경 위에서 잘 보이도록 밝은 연보라 + 진한 그림자 */
+  .raid-intro__item--belgardin .raid-intro__name {
+    color: #d9c8f7;
+    text-shadow: 0 2px 8px rgba(10, 6, 20, 0.95), 0 0 3px rgba(0, 0, 0, 0.9);
+  }
 
   .raid__desc { font-size: var(--font-body); }
   .raid__quote { font-size: var(--font-body-lg); }
   .raid__levels { gap: var(--gap-md); }
   .raid { --level-size: 6.5rem; }
+
+  /* ★ 모바일 보스 화면 : 사진을 위에 따로 크게 보여주고, 글은 사진 아래에 (글이 얼굴을 가리지 않게) */
+  .raid { padding-top: 0; min-height: 0; }
+  .raid::before { display: none; }                    /* 글 뒤 어두운 막 끄기 (글이 사진 위에 없으므로) */
+  .raid__bg {
+    position: relative;                               /* 사진을 글 위쪽 칸에 배치 */
+    order: -1;
+    width: calc(100% + var(--margin-side) * 2);       /* 화면 양 끝까지 */
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 5;                              /* ★ 사진 칸 비율 (세로로 길게) */
+    margin: 0 calc(var(--margin-side) * -1) calc(var(--gap-xl) * -1);
+    object-position: var(--boss-x, 70%) 15%;          /* 레이드마다 보스 얼굴 위치 (아래 7번) */
+    /* 사진 아래쪽이 글 배경색으로 자연스럽게 이어지도록 */
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
 }

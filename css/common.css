@@ -8,9 +8,15 @@
    파일이 없으면 Noto Serif KR로 대체 표시됩니다. */
 @font-face {
   font-family: "Heir of Light";
-  src: url("../assets/fonts/HeirofLightRegular.woff2") format("woff2"),
-       url("../assets/fonts/HeirofLightRegular.ttf") format("truetype");
+  src: url("../assets/fonts/HeirofLightRegular.ttf") format("truetype");
   font-weight: 400;
+  font-display: swap;
+}
+/* 굵은 글씨 (font-weight: 700 을 쓰면 Bold 파일이 적용됨) */
+@font-face {
+  font-family: "Heir of Light";
+  src: url("../assets/fonts/HeirofLightBold.ttf") format("truetype");
+  font-weight: 700;
   font-display: swap;
 }
 
