@@ -11,7 +11,7 @@
 /* ---------- 1. 상단 레이드 목록 ---------- */
 .raid-intro__list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .raid-intro__link {
@@ -452,7 +452,7 @@ body.is-modal-open { overflow: hidden; }
 
 /* Mobile : 상단 목록 2×2, 글자·배지 축소 */
 @media (max-width: 767px) {
-  .raid-intro__list { grid-template-columns: repeat(2, 1fr); }
+  .raid-intro__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .raid-intro__link { aspect-ratio: 3 / 4; }
   .raid-intro__name { font-size: var(--font-h4); bottom: 8%; }
 
