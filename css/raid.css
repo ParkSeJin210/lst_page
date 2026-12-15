@@ -1,296 +1,463 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Cinzel:wght@500;600&display=swap");
+/* =========================================================
+   raid.css — RAID 페이지
+   1. 상단 레이드 목록 (4칸 비주얼)
+   2. 레이드 상세 모달 (팝업 창)
+   3. 레이드 상세 내용 (공통 배치)
+   4. 난이도 배지
+   5. 레이드별 색상 (Figma 변수 --lst-1730 ~ 1780 사용)
+   6. 반응형
+   ========================================================= */
 
-/* 기본 디자인 변수 */
-:root {
-  --lst-main: #08090d;
-  --lst-text: #f0ede5;
-  --lst-point: #c6a56b;
-  --lst-red: #d94e55;
-  --white: #fff;
-  --header-height: 74px;
-  --content-width: 1440px;
-  --side-padding: clamp(18px, 5vw, 72px);
-  --section-gap: clamp(54px, 8vw, 120px);
-  --font-logo: "Cinzel", Georgia, serif;
-  --font-body: "Noto Sans KR", sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
-}
-body {
-  margin: 0;
-  background: var(--lst-main);
-  color: var(--lst-text);
-  font-family: var(--font-body);
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* 헤더 */
-.site-header {
-  height: var(--header-height);
-  width: 100%;
-  padding: 0 var(--side-padding);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fff;
-  color: #111;
-  position: relative;
-  z-index: 20;
-}
-.logo {
-  font-family: var(--font-logo);
-  font-size: 22px;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 2.1vw, 34px);
-}
-.main-nav a {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: color 0.2s ease;
-}
-.main-nav a:hover,
-.main-nav a.active {
-  color: #9a7440;
-}
-.main-nav .game-start {
-  font-family: var(--font-logo);
-  font-size: 21px;
-  margin-left: 8px;
-}
-.menu-toggle {
-  display: none;
-}
-
-/* 상단 보스 카드 */
-.raid-list {
-  width: 100%;
-  max-width: 1920px;
-  margin: 0 auto;
-  background: #09090d;
-}
-.boss-grid {
+/* ---------- 1. 상단 레이드 목록 ---------- */
+.raid-intro__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  min-height: min(53vw, 660px);
-  max-height: 720px;
+  grid-template-columns: repeat(4, 1fr);
 }
-.boss-card {
+
+.raid-intro__link {
   position: relative;
-  min-width: 0;
+  display: block;
+  width: 100%;          /* 버튼을 칸 전체 크기로 */
+  cursor: pointer;
+  aspect-ratio: 480 / 1000;  /* 시안 칸 비율 (가로 480 : 세로 1000) */
   overflow: hidden;
-  background: #17151a;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--lst-sub);
 }
-.boss-card img {
+
+.raid-intro__img {
   width: 100%;
   height: 100%;
-  min-height: 420px;
   object-fit: cover;
-  display: block;
-  transition:
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 0.35s ease;
+  object-position: top center;
+  transition: transform 0.4s ease, filter var(--transition);
 }
-.boss-card::after {
+
+/* 아래쪽 어둡게 → 이름 가독성 */
+.raid-intro__link::after {
   content: "";
   position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
-  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
+  transition: opacity var(--transition);
 }
-.boss-card:hover img {
-  transform: scale(1.035);
-  filter: brightness(1.08);
-}
-.boss-card-title {
+
+.raid-intro__name {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  bottom: 10%;
-  width: 90%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  font-family: var(--heir-of-light);
+  font-size: var(--font-h2);
+  line-height: 1.35;
   text-align: center;
-  font-size: clamp(15px, 1.2vw, 22px);
-  line-height: 1.55;
-  font-weight: 500;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-}
-.accent-red {
-  color: #ef7379;
-}
-.muted {
-  color: #c9c4d8;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* 보스별 소개 이미지 */
-.boss-section {
-  width: 100%;
-  max-width: 1920px;
-  margin: var(--section-gap) auto;
-  background: #09090d;
-  scroll-margin-top: calc(var(--header-height) + 18px);
+/* 이름 색상 (시안 기준) */
+.raid-intro__item--kazeros .raid-intro__name { color: var(--lst-1730); }
+.raid-intro__item--serka .raid-intro__name { color: var(--lst-1740-2); }
+.raid-intro__item--arsenos .raid-intro__name { color: var(--lst-1750-3); }
+.raid-intro__item--belgardin .raid-intro__name { color: var(--lst-1780-2); }
+
+/* 호버 : 이미지 살짝 확대 + 밝게 */
+.raid-intro__link:hover .raid-intro__img,
+.raid-intro__link:focus-visible .raid-intro__img {
+  transform: scale(1.04);
+  filter: brightness(1.1);
 }
-.boss-section img {
-  display: block;
+.raid-intro__link:focus-visible { outline-offset: -3px; }
+
+/* ---------- 2. 레이드 상세 모달 ---------- */
+/* <dialog> 기본 스타일을 지우고 화면 전체로 띄움 (아래로 스크롤 가능) */
+.raid-modal {
   width: 100%;
-  height: auto;
+  height: 100vh;  /* 옛 브라우저용 */
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow-y: auto;          /* 내용이 길면 모달 안에서 스크롤 */
+  overscroll-behavior: contain;
 }
 
-/* 푸터 */
-.site-footer {
-  min-height: 150px;
-  padding: 34px var(--side-padding);
+/* 모달 뒤의 어두운 배경 */
+.raid-modal::backdrop { background: rgba(11, 13, 22, 0.8); }
+
+/* 모달이 열려 있는 동안 뒤 페이지 스크롤 막기 (raid.js) */
+body.is-modal-open { overflow: hidden; }
+
+/* 닫기(X) 버튼 : 스크롤해도 오른쪽 위에 붙어 있음 */
+.raid-modal__close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  color: #777;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  margin-left: auto;
+  margin-bottom: calc(var(--touch) * -1);  /* 내용 위에 겹치게 */
+  color: var(--white);
+  background: rgba(11, 13, 22, 0.6);
+  transition: background-color var(--transition), color var(--transition);
 }
-.back-top {
-  color: var(--lst-point);
-}
+.raid-modal__close svg { width: var(--icon-lg); height: var(--icon-lg); }
+.raid-modal__close:hover { color: var(--lst-main); background: var(--accent-gold); }
 
-/* 태블릿 */
-@media (max-width: 900px) {
-  :root {
-    --header-height: 64px;
-  }
-  .logo {
-    font-size: 19px;
-  }
-  .main-nav {
-    gap: 16px;
-  }
-  .main-nav a {
-    font-size: 10px;
-  }
-  .main-nav .game-start {
-    font-size: 17px;
-  }
-  .boss-grid {
-    min-height: 560px;
-  }
-  .boss-card img {
-    min-height: 560px;
-  }
+
+/* ---------- 3-1. 주요 지역 (배경 고정 + 사진·글 올라옴) ----------
+   원리 : 배경(bg-wrap)을 sticky 로 화면에 붙여 두고,
+          그 아래의 사진·글(item)만 평소처럼 스크롤되어 위로 올라갑니다. */
+.raid-region {
+  position: relative;
+  /* ★ 레이드별 강조색 (아래 5번에서 레이드마다 바꿈) */
+  --region-accent: var(--raid-title);
+  color: var(--lst-text);
+  background: #121018;        /* 사진이 없을 때 보이는 색 */
 }
 
-/* 모바일 */
-@media (max-width: 600px) {
-  :root {
-    --header-height: 58px;
-    --side-padding: 18px;
-    --section-gap: 38px;
-  }
-  .site-header {
-    padding-inline: var(--side-padding);
-  }
-  .logo {
-    font-size: 18px;
-  }
-  .menu-toggle {
-    width: 42px;
-    height: 42px;
-    padding: 10px 8px;
-    border: 0;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    cursor: pointer;
-  }
-  .menu-toggle span {
-    height: 1px;
-    width: 100%;
-    background: #111;
-    transition:
-      transform 0.2s ease,
-      opacity 0.2s ease;
-  }
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    padding: 20px var(--side-padding) 24px;
-    background: #fff;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
-  }
-  .main-nav.is-open {
-    display: flex;
-  }
-  .main-nav a {
-    font-size: 12px;
-  }
-  .main-nav .game-start {
-    font-size: 18px;
-    margin: 0;
-  }
-  .menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(6px) rotate(45deg);
-  }
-  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
-    opacity: 0;
-  }
-  .menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-6px) rotate(-45deg);
-  }
-
-  .boss-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: 0;
-  }
-  .boss-card {
-    aspect-ratio: 0.72;
-  }
-  .boss-card img {
-    min-height: 0;
-  }
-  .boss-card-title {
-    bottom: 8%;
-    font-size: 14px;
-  }
-  .boss-section {
-    margin-block: 30px;
-  }
-  .site-footer {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+/* 고정 배경 : 화면 높이만큼 붙어 있음 */
+.raid-region__bg-wrap {
+  position: sticky;
+  top: 0;
+  height: 100vh;  /* 옛 브라우저용 */
+  height: 100dvh;
+  margin-bottom: -100vh;  /* 옛 브라우저용 */
+  margin-bottom: -100dvh;     /* 아래 내용이 배경 위로 겹치도록 */
+  overflow: hidden;
+}
+.raid-region__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 배경을 어둡게 눌러 글씨 가독성 확보 */
+.raid-region__bg-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 13, 22, 0.6);
 }
 
-/* 모션 최소화 설정 */
+/* 지역 하나 : [왼쪽 전투 장면 세로 목록] [오른쪽 글]
+   - 배경(bg-wrap)과 오른쪽 글(text)은 sticky 로 화면에 멈춰 있고
+   - 왼쪽 전투 장면들만 평소처럼 스크롤되어 위로 올라갑니다. */
+.raid-region__item {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;          /* sticky 가 동작하려면 위쪽 정렬이어야 함 */
+  gap: var(--gap-4xl);
+  padding: 20vh clamp(var(--margin-side), 7vw, 8rem) 20vh;  /* 옛 브라우저용 */
+  padding: 20dvh clamp(var(--margin-side), 7vw, 8rem) 20dvh;
+}
+
+/* 왼쪽 : 전투 장면 세로 목록 */
+.raid-region__shots {
+  display: flex;
+  flex-direction: column;
+  gap: 18vh;  /* 옛 브라우저용 */
+  gap: 18dvh;                  /* ★ 사진 사이 간격 : 키우면 한 장씩 더 천천히 지나감 */
+}
+
+.raid-region__shot {
+  aspect-ratio: 880 / 435;     /* 시안 사진 비율 */
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);   /* 사진이 없을 때 보이는 색 */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.5);
+}
+.raid-region__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 오른쪽 : 화면에 멈춰 있는 글 */
+.raid-region__text {
+  position: sticky;
+  top: 20vh;  /* 옛 브라우저용 */
+  top: 20dvh;                  /* ★ 글이 멈추는 높이 (화면 위에서 20%) */
+}
+
+/* 관문 구간 글 : 한 줄씩 나타나기 (raid.js 가 is-visible 을 붙였다 뗐다 함) */
+/* 한 줄씩 나타나기 (모달 안 모든 글·배지·전투 장면 공통, raid.js 가 is-visible 을 붙임)
+   한 번 나타나면 모달을 닫을 때까지 계속 보입니다. */
+.reveal-line {
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+/* 줄 단위 글자는 한 줄씩 따로 움직이도록 블록으로 */
+.raid__title-line,
+.raid__quote-line,
+.raid-region__desc .reveal-line { display: block; }
+.js .reveal-line {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+.js .reveal-line.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* 문단 사이 빈 줄 */
+.raid-region__gap { display: block; height: 1.2em; }
+
+/* 컴퓨터에서 '애니메이션 효과'를 꺼 둔 경우 : 움직임(위로 올라오기)은 빼고,
+   한 줄씩 서서히 나타나는 효과만 남깁니다. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .js .reveal-line { transform: none; transition: opacity 0.7s ease-out !important; }
+}
+
+.raid-region__label {
+  font-size: var(--font-h4);
+  color: rgba(240, 237, 229, 0.6);
+}
+.raid-region__gate {
+  margin-top: var(--gap-sm);
+  font-family: var(--noto-serif);
+  font-size: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--region-accent);
+}
+.raid-region__name {
+  margin-top: var(--gap-sm);
+  font-size: var(--font-h3);
+  color: var(--region-accent);
+}
+.raid-region__desc {
+  margin-top: var(--gap-2xl);
+  font-size: var(--font-body-lg);
+  line-height: 1.75;
+  color: rgba(240, 237, 229, 0.85);
+}
+
+/* ---------- 3. 레이드 상세 내용 ---------- */
+/* 배치 : 화면 왼쪽에 [글] → [난이도 배지] 세로로 (오른쪽은 배경 속 보스가 보이도록 비움) */
+.raid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* 세로 가운데 */
+  align-items: flex-start;  /* ★ 왼쪽 정렬 */
+  /* ★ 보스 화면 높이 = 화면 폭 × 사진 비율
+     보스 사진 비율과 같게 맞춰서 사진이 잘리지 않고 통째로 보이게 합니다.
+     지금 보스 사진 4장은 모두 16:9 (2560×1440) → 56.25vw
+     다른 비율의 사진을 쓰면 값을 바꾸세요 (예: 2:1 사진 → 50vw) */
+  min-height: var(--hero-h, 56.25vw);
+  /* ★ 난이도 배지 크기 : 화면 폭에 맞춰 136px ~ 176px 사이에서 자동 조절 (태블릿·모바일은 variables.css 값) */
+  --level-size: clamp(8.5rem, 9.2vw, 11rem);
+  padding: var(--gap-xl) clamp(var(--margin-side), 6vw, 8rem);
+  overflow: hidden;
+  color: var(--raid-text);
+  background-color: var(--raid-bg);   /* 사진이 없을 때 보이는 색 */
+}
+
+/* ★ 배경 사진 : 모달 전체를 꽉 채움 (사진은 raid.html 의 <img class="raid__bg">) */
+.raid__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;     /* 혹시 잘릴 때는 머리(위쪽)가 남도록 */
+}
+
+/* 글 · 배지는 사진보다 위로 */
+.raid__content,
+.raid__levels { position: relative; z-index: 2; }
+
+/* 글 영역 (글 덩어리는 왼쪽, 덩어리 안의 줄은 가운데 정렬) */
+.raid__content {
+  width: min(54rem, 100%);           /* ★ 글 영역 폭 */
+  padding: var(--gap-lg) var(--gap-2xl);
+  font-family: var(--noto-serif);
+  text-align: center;
+  text-shadow: var(--raid-shadow);
+  /* 글 뒤에 깔리는 은은한 빛 (레이드별 --raid-panel 값, 없으면 투명) */
+  background: var(--raid-panel, none);
+}
+
+.raid__title {
+  /* ★ 보스 이름 크기 : 화면 폭에 맞춰 h1(48px) ~ display(64px) 사이에서 자동 조절 */
+  font-size: clamp(var(--font-h1), 3.35vw, var(--font-display));
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--raid-title);
+}
+.raid__title em,
+.raid__quote em {
+  font-style: normal;
+  color: var(--raid-em);
+}
+
+.raid__subtitle {
+  margin-top: var(--gap-lg);
+  font-size: var(--font-h4);
+  color: var(--raid-sub);
+}
+
+/* 보스 설명 한 줄 (줄마다 차례로 나타남) */
+.raid__line { display: block; }
+
+.raid__desc {
+  margin-top: var(--gap-xl);
+  /* ★ 설명 글 크기 : 16px ~ 20px 사이에서 자동 조절 */
+  font-size: clamp(var(--font-body), 1.05vw, var(--font-body-lg));
+  line-height: 1.7;
+}
+
+.raid__quote {
+  margin-top: var(--gap-xl);
+  font-size: clamp(var(--font-h4), 1.5vw, var(--font-h3));
+  line-height: 1.5;
+  color: var(--raid-quote);
+}
+
+/* 난이도 배지 묶음 : 글 영역과 같은 폭, 가운데 정렬 */
+.raid__levels {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap-2xl);
+  width: min(54rem, 100%);
+  margin-top: var(--gap-2xl);
+}
+
+/* 카제로스 The FIRST 엠블럼 */
+.raid__emblem img { width: calc(var(--level-size) * 0.9); }
+
+/* ---------- 4. 난이도 배지 ----------
+   직접 만든 배지 이미지(글자 포함)를 넣습니다. 이미지는 raid.html 의 <img class="level__img"> 에서 바꿉니다.
+   배지 크기는 variables.css 의 --level-size 로 조절합니다. */
+.level {
+  position: relative;
+  width: var(--level-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+}
+
+/* ★ 배지 이미지 : 비율을 유지하며 칸 안에 전부 보이게 */
+.level__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 이미지가 없을 때만 보이는 대체 색 (이미지가 뜨면 common.js 가 has-img 를 붙여 지움) */
+.level--normal { background: radial-gradient(circle at 35% 30%, var(--lst-accent), #1d2f6b 55%, var(--lst-sub)); }
+.level--hard { background: radial-gradient(circle at 35% 30%, var(--lst-1740-2), var(--lst-1730-4) 55%, #2a0b0f); }
+.level--nightmare { background: radial-gradient(circle at 35% 30%, var(--accent-gold), #8a6a32 50%, #4a3516); }
+.level.has-img { background: none; }
+
+/* 벨가르딘 : 비석 모양 배지 (세로로 긴 이미지 340×444 비율 그대로) */
+.raid--belgardin .level {
+  width: calc(var(--level-size) * 1.1);   /* ★ 비석 크기 : 숫자를 바꿔 조절 */
+  aspect-ratio: 340 / 444;
+  border-radius: 0;
+}
+
+/* ---------- 5. 레이드별 색상 ---------- */
+/* 각 레이드에 쓰는 색을 변수로 묶어서 한 번에 바꿀 수 있게 했습니다 */
+.raid--kazeros {
+  --raid-bg: #5a1a1c;
+  --raid-title: var(--lst-1730);
+  --raid-sub: var(--lst-1730);
+  --raid-text: var(--lst-1730);
+  --raid-quote: var(--lst-1730);
+  --raid-em: #ff2a2a;
+  --raid-shadow: 0 2px 8px rgba(40, 6, 8, 0.8);
+}
+.raid--serka {
+  --raid-bg: #141b2e;
+  --raid-title: var(--lst-1740);
+  --raid-sub: var(--lst-1740);
+  --raid-text: var(--lst-1740-3);
+  --raid-quote: var(--lst-1740);
+  --raid-em: var(--lst-1740-4);
+  --raid-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+.raid--arsenos {
+  --raid-bg: #3a2c1c;
+  --raid-title: var(--lst-1750-2);
+  --raid-sub: var(--lst-1750-4);
+  --raid-text: var(--lst-1750-3);
+  --raid-quote: var(--lst-1750-4);
+  --raid-em: var(--lst-1750);
+  --raid-shadow: 0 2px 8px rgba(30, 18, 6, 0.85);
+}
+.raid--belgardin {
+  --hero-h: 50vw;               /* 벨가르딘 보스 사진은 2:1 비율 (2560×1280) */
+  --raid-bg: #b9bdc9;
+  --raid-title: var(--lst-1780);
+  --raid-sub: var(--lst-1780);
+  --raid-text: var(--lst-1780);     /* 본문을 더 진한 보라로 */
+  --raid-quote: var(--lst-1780);
+  --raid-em: #d40000;
+  /* 글씨 테두리에 흰 빛을 둘러서 배경과 분리 */
+  --raid-shadow: 0 0 2px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.9);
+  /* ★ 글 뒤 밝은 빛 : 가운데는 진하고 바깥으로 갈수록 투명해짐 (숫자가 클수록 진함) */
+  --raid-panel: radial-gradient(ellipse at center, rgba(247, 245, 239, 0.8) 0%, rgba(247, 245, 239, 0.6) 50%, rgba(247, 245, 239, 0) 75%);
+}
+
+/* 벨가르딘 본문 글씨를 조금 더 굵게 */
+.raid--belgardin .raid__desc { font-weight: 500; }
+
+/* 주요 지역 강조색 (어두운 배경 위라서 밝은 색 사용) */
+#raid-kazeros .raid-region { --region-accent: var(--lst-1730); }
+#raid-serka .raid-region { --region-accent: var(--lst-1740); }
+#raid-arsenos .raid-region { --region-accent: var(--lst-1750-2); }
+#raid-belgardin .raid-region { --region-accent: #b89be0; }  /* 시안의 연보라 (Figma 변수에 없는 값) */
+
+/* ---------- 6. 반응형 ---------- */
+/* Tablet : 세로 한 줄 배치 (글 → 배지 → 스크린샷) */
+@media (max-width: 1199px) {
+  .raid {
+    align-items: center;
+    padding: var(--gap-3xl) var(--margin-side);
   }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  /* 좁은 화면에서는 사진 양옆이 잘리므로, 보스가 있는 오른쪽을 더 보여줌 */
+  .raid__bg { object-position: 75% top; }
+
+  /* 캐릭터 이미지 위에 글이 겹치므로 막을 깔아 가독성 확보 */
+  .raid::before {
+    content: "";
+    position: absolute;
+    z-index: 1;   /* 사진 위, 글씨 아래 */
+    inset: 0;
+    background: rgba(11, 13, 22, 0.45);
   }
+  .raid--belgardin::before { background: rgba(247, 245, 239, 0.55); }
+
+  .raid__levels { flex-wrap: wrap; }
+  .raid { --level-size: 8rem; }
+}
+
+@media (max-width: 1199px) {
+  .raid-region__item {
+    grid-template-columns: 1fr;
+    gap: var(--gap-2xl);
+    padding: var(--section-spacing) var(--margin-side);
+  }
+  /* 좁은 화면 : 글을 먼저 보여주고, 멈추지 않고 함께 스크롤 */
+  .raid-region__text { order: -1; position: static; }
+  .raid-region__shots { gap: var(--gap-2xl); }
+}
+
+/* Mobile : 상단 목록 2×2, 글자·배지 축소 */
+@media (max-width: 767px) {
+  .raid-intro__list { grid-template-columns: repeat(2, 1fr); }
+  .raid-intro__link { aspect-ratio: 3 / 4; }
+  .raid-intro__name { font-size: var(--font-h4); bottom: 8%; }
+
+  .raid__desc { font-size: var(--font-body); }
+  .raid__quote { font-size: var(--font-body-lg); }
+  .raid__levels { gap: var(--gap-md); }
+  .raid { --level-size: 6.5rem; }
 }

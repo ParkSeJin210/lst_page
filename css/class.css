@@ -1,275 +1,189 @@
-/* =====================================================
-   class.css
-   CLASS 페이지 전용 스타일 (직업 그리드 + 설명 모달)
-   색상/간격/글자 크기는 variables.css 변수를 사용합니다.
-   ===================================================== */
+/* =========================================================
+   class.css — CLASS 페이지
+   1. 상단 클래스 비주얼 (초상화 격자)
+   2. 소개 팝업 + 전직 아이콘 (육각형)
+   3. 반응형
+   ========================================================= */
 
-/* 이 파일에서만 쓰는 보조 변수 */
-:root {
-  /* 모달 카드 배경색 (Figma 시안의 남색 카드) */
-  --class-card-bg: #232b3d;
-}
-
-/* =====================================================
-   1) 직업 그리드
-   PC: 6칸 (마지막 칸은 세로로 2줄 차지)
-   ===================================================== */
-.class-grid {
+/* ---------- 1. 클래스 비주얼 ---------- */
+/* PC : 5칸 × 2줄 + 오른쪽에 세로로 긴 1칸 */
+.class-visual__grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  background: var(--lst-main);
+  grid-template-columns: repeat(5, 1fr) 1.07fr;
 }
 
-/* 타일 하나 (button 이라 기본 모양을 먼저 지웁니다) */
-.class-tile {
+.class-visual__item { aspect-ratio: 315 / 497; } /* 시안 칸 비율 */
+
+/* 세로로 긴 칸 : 6번째 열, 1~2번째 줄 차지 */
+.class-visual__item--tall {
+  grid-column: 6;
+  grid-row: 1 / 3;
+  aspect-ratio: auto;
+}
+
+.class-visual__link {
   position: relative;
   display: block;
-  width: 100%;
-  aspect-ratio: 220 / 347; /* 시안의 타일 비율 */
-  margin: 0;
-  padding: 0;
-  border: 0;
+  height: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, #2a2f3d 0%, #14161e 100%); /* 이미지 없을 때 */
+  background: var(--lst-sub);
+}
+
+.class-visual__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s ease, filter var(--transition);
+}
+
+/* 이름 가독성용 하단 그림자 */
+.class-visual__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.class-visual__label {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-xs);
   color: var(--white);
   text-align: center;
 }
 
-/* 세로로 긴 타일: 2줄을 차지 */
-.class-tile--tall {
-  grid-column: 6;
-  grid-row: 1 / span 2;
-  aspect-ratio: auto;
-  height: 100%;
+.class-visual__icon { width: 4.25rem; height: 4.25rem; object-fit: contain; }
+.class-visual__item--tall .class-visual__icon { width: 8rem; height: 8rem; }
+
+.class-visual__name {
+  font-size: var(--font-h2);
+  font-weight: 300;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* 캐릭터 이미지 */
-.class-tile__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+/* 호버 : 이미지 살짝 확대 + 밝게 */
+.class-visual__link:hover .class-visual__img,
+.class-visual__link:focus-visible .class-visual__img {
+  transform: scale(1.04);
+  filter: brightness(1.12);
+}
+.class-visual__link:focus-visible { outline-offset: -3px; }
+
+/* ---------- 2. 마우스 오버 팝업 + 전직 아이콘 ---------- */
+/* ---------- 전직 클래스 (육각형 아이콘 + 이름) ----------
+   팝업 안에서 사용합니다. */
+.class-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-md) var(--gap-lg);
 }
 
-/* 아래쪽을 어둡게 눌러 글자가 읽히게 */
-.class-tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(11, 13, 22, 0.65) 0%, rgba(11, 13, 22, 0) 45%);
-  transition: background 0.2s ease;
-}
-
-/* 아이콘 + 이름 (타일 아래쪽 가운데) */
-.class-tile__info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: var(--gap-2xl);
-  z-index: 1;
+.class-sub {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-sm);
-  padding-inline: var(--gap-sm);
+  gap: var(--space-8);
+  min-width: 3.5rem;
 }
 
-.class-tile__icon {
-  width: var(--touch);
-  height: var(--touch);
-  object-fit: contain;
-}
-
-.class-tile__name {
-  font-size: var(--font-h3);
-  font-weight: 300;
-  line-height: 1.3;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-}
-
-/* 호버: 이미지가 살짝 커지고 어두운 막이 옅어집니다 */
-.class-tile:hover .class-tile__bg {
-  transform: scale(1.04);
-}
-
-.class-tile:hover::after {
-  background: linear-gradient(to top, rgba(11, 13, 22, 0.4) 0%, rgba(11, 13, 22, 0) 45%);
-}
-
-.class-tile:focus-visible {
-  outline-offset: -4px; /* 타일 안쪽에 포커스 표시 */
-}
-
-/* =====================================================
-   2) 직업 설명 모달
-   ===================================================== */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--gap-lg);
-}
-
-/* hidden 속성이 있으면 숨김 (display:flex 가 덮어쓰지 않도록) */
-.modal[hidden] {
-  display: none;
-}
-
-/* 뒤쪽 어두운 배경 */
-.modal__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(11, 13, 22, 0.75);
-}
-
-/* 설명 카드 */
-.modal__card {
+/* 육각형 테두리 : 바깥 육각형(테두리색) 위에 안쪽 육각형(배경색)을 겹침 */
+.class-sub__hex {
   position: relative;
-  width: min(32rem, 100%);
-  max-height: 100%;
-  overflow-y: auto;
-  padding: var(--gap-xl);
-  border-radius: var(--radius-xs);
-  background: var(--class-card-bg);
-  color: var(--white);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 4rem;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: #5d6679;
+  transition: background-color var(--transition);
 }
-
-.modal__close {
+.class-sub__hex::before {
+  content: "";
   position: absolute;
-  top: var(--gap-md);
-  right: var(--gap-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--xl);
-  height: var(--xl);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--lst-text);
-  transition: color 0.2s ease;
+  inset: 2px;
+  clip-path: inherit;
+  background: var(--class-card-bg);
 }
-
-.modal__close:hover {
-  color: var(--accent-gold);
-}
-
-.modal__head {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-md);
-  padding-right: var(--xl); /* 닫기 버튼과 겹치지 않게 */
-}
-
-.modal__icon {
-  width: var(--touch);
-  height: var(--touch);
+.class-sub__hex img {
+  position: relative;   /* 안쪽 육각형 위로 */
+  width: 60%;
+  height: 60%;
   object-fit: contain;
 }
 
-.modal__title {
-  font-size: var(--font-h3);
-  font-weight: 300;
-  line-height: 1.3;
-}
-
-/* 설명 글 (\n 줄바꿈 그대로 표시) */
-.modal__desc {
-  margin-top: var(--gap-lg);
+.class-sub__name {
   font-size: var(--font-body-sm);
-  line-height: 1.7;
-  white-space: pre-line;
+  color: #cfd3db;
+  white-space: nowrap;
 }
 
-/* 전직 아이콘 목록 */
-.modal__subs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-md);
-  margin-top: var(--gap-lg);
+/* ---------- 팝업 상자 (class.js 가 만듦) ---------- */
+.class-pop {
+  position: fixed;          /* 화면 기준 위치 (class.js 가 계산) */
+  z-index: 200;
+  width: min(29rem, 100vw - 1.5rem);
+  padding: var(--space-28) var(--space-28) var(--gap-lg);
+  color: var(--white);
+  background: rgba(34, 42, 59, 0.97);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+  pointer-events: none;     /* 팝업이 마우스를 가로채지 않게 */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
+.class-pop.is-visible { opacity: 1; visibility: visible; }
 
-.modal__sub {
+.class-pop__head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.06); /* 아이콘 이미지가 없어도 자리 표시 */
+  gap: var(--gap-sm);
+}
+.class-pop__icon { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.class-pop__name { font-size: var(--font-h4); font-weight: 500; }
+
+.class-pop__desc {
+  margin-top: var(--gap-md);
+  font-size: var(--font-body);
+  line-height: 1.7;
+  color: #cfd3db;
 }
 
-.modal__sub img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.class-pop .class-subs { margin-top: var(--gap-lg); }
+
+/* 팝업이 열린 초상화는 밝게 유지 */
+.class-visual__link.is-active .class-visual__img { filter: brightness(1.12); }
+
+/* ---------- 3. 반응형 ---------- */
+/* Tablet : 4칸, 긴 칸은 가로 2칸 차지 */
+@media (max-width: 1199px) {
+  .class-visual__grid { grid-template-columns: repeat(4, 1fr); }
+  .class-visual__item--tall { grid-column: span 2; grid-row: auto; }
+  .class-visual__item--tall .class-visual__icon { width: 4.25rem; height: 4.25rem; }
+  .class-visual__icon { width: 3rem; height: 3rem; }
+  .class-visual__name { font-size: var(--font-h4); }
+
 }
 
-/* 마우스를 올려서 열린 모달: 마우스 동작을 가로채지 않음 (X 버튼도 없음) */
-.modal--hover {
-  pointer-events: none;
-}
-
-.modal--hover .modal__close {
-  display: none;
-}
-
-.modal--hover .modal__head {
-  padding-right: 0;
-}
-
-/* 모달이 열리면 뒤쪽 페이지 스크롤 막기 (JS가 붙임) */
-body.is-modal-open {
-  overflow: hidden;
-}
-
-/* =====================================================
-   3) 태블릿: 3칸
-   ===================================================== */
-@media (max-width: 1024px) {
-  .class-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* 긴 타일도 일반 타일처럼 */
-  .class-tile--tall {
-    grid-column: auto;
-    grid-row: auto;
-    aspect-ratio: 220 / 347;
-    height: auto;
-  }
-
-  .class-tile__info {
-    bottom: var(--gap-xl);
-  }
-}
-
-/* =====================================================
-   4) 모바일: 2칸
-   ===================================================== */
+/* Mobile : 3칸 (빈칸 없이 채우기) */
 @media (max-width: 767px) {
-  .class-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .class-visual__grid { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; }
+  .class-visual__icon,
+  .class-visual__item--tall .class-visual__icon { width: 2rem; height: 2rem; }
+  .class-visual__name { font-size: var(--font-body-sm); font-weight: 400; }
 
-  .class-tile__name {
-    font-size: var(--font-body-lg);
-  }
+  /* 모바일 팝업 : 글자와 아이콘 조금 작게 */
+  .class-pop { padding: var(--gap-lg); }
+  .class-pop__desc { font-size: var(--font-body-sm); }
+  .class-pop__desc br { display: none; }
+  .class-sub__hex { width: 2.75rem; height: 3.125rem; }
+  .class-sub__name { font-size: var(--font-caption); }
 
-  .class-tile__info {
-    bottom: var(--gap-lg);
-  }
-
-  .modal {
-    padding: var(--gap-lg) var(--margin-side);
-  }
-
-  .modal__card {
-    padding: var(--gap-lg);
-  }
 }

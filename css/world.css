@@ -1,0 +1,200 @@
+/* =========================================================
+   world.css — WORLD 페이지 : 세계관 스토리 섹션 5개
+   ========================================================= */
+
+.story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;   /* 글은 섹션 아래쪽에 배치 */
+  min-height: 62.5rem;         /* 시안 섹션 높이 약 1000px */
+  padding: var(--section-spacing) var(--margin-side) var(--gap-3xl);
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
+  background-color: var(--lst-main);  /* 사진이 없을 때 보이는 색 */
+}
+
+/* ★ 배경 사진 : 섹션 전체를 꽉 채움 (사진은 world.html 의 <img class="story__bg">) */
+.story__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* 비율 유지하며 빈틈없이 채움 */
+  object-position: center;
+}
+
+/* 아래쪽을 살짝 어둡게 해서 글씨 가독성 확보 */
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;               /* 사진 위 */
+  background: linear-gradient(to bottom, rgba(11, 13, 22, 0) 45%, rgba(11, 13, 22, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* ★ 스크롤 어둡기 막 : 섹션이 화면에 덜 들어와 있을수록 어둡게 (world.js 가 --dim 값을 바꿈)
+   --dim 0 = 완전히 밝음, 0.7 = 많이 어두움 */
+.story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;               /* 사진·글씨 모두 덮음 */
+  background: #000;
+  opacity: var(--dim, 0);
+  pointer-events: none;     /* 링크 클릭은 그대로 됨 */
+  transition: opacity 0.3s ease-out;
+}
+
+/* 글씨는 사진과 어두운 막보다 위로 */
+.story__title,
+.story__text,
+.story__closing { position: relative; z-index: 2; }
+
+/* 마지막 섹션 : 문구와 버튼을 아래쪽에 함께 묶기 */
+.story--05 .story__closing { margin-top: auto; }
+
+/* ---------- 레이드로 이어지는 링크 (버튼 대신 자연스러운 문구 + 흐르는 선) ---------- */
+.story-next {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  margin-top: var(--gap-xl);       /* ★ 문구와의 간격 */
+  color: var(--white);
+}
+
+/* NEXT STORY : 작은 금색 영문 */
+.story-next__label {
+  font-family: var(--noto-serif);
+  font-size: var(--font-caption);
+  letter-spacing: 0.3em;
+  color: var(--lst-1750);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* 이야기는 레이드로 이어집니다 */
+.story-next__title {
+  font-family: var(--noto-serif);
+  font-size: var(--font-body-lg);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  transition: color var(--transition), letter-spacing var(--transition);
+}
+
+/* 아래로 흐르는 가는 금빛 선 */
+.story-next__line {
+  position: relative;
+  width: 1px;
+  height: 3.5rem;
+  margin-top: var(--gap-xs);
+  overflow: hidden;
+  background: rgba(243, 220, 169, 0.3);
+}
+.story-next__line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(243, 220, 169, 0), var(--lst-1750));
+  animation: storyLineFlow 2.2s ease-in-out infinite;
+}
+@keyframes storyLineFlow {
+  to { top: 100%; }
+}
+
+/* 호버 : 글씨가 금색으로, 자간이 살짝 넓어짐 */
+.story-next:hover .story-next__title {
+  color: var(--lst-1750);
+  letter-spacing: 0.04em;
+}
+
+/* 컴퓨터에서 '애니메이션 효과'를 꺼 둔 경우
+   - 스크롤 밝기 효과 : 그대로 사용 (밝기만 바뀌고 움직임은 없음)
+   - 금빛 선 : 흘러내리는 움직임 대신, 제자리에서 은은하게 밝아졌다 어두워짐
+   - 레이드 링크 글자 : 자간이 넓어지는 움직임 없이 색만 바뀜 */
+@media (prefers-reduced-motion: reduce) {
+  .story::after { transition: opacity 0.3s ease-out !important; }
+  .story-next__line::after {
+    top: 0;
+    height: 100%;
+    animation: storyLineGlow 2.2s ease-in-out infinite;
+  }
+  .story-next__title { transition: color 0.25s ease !important; }
+  .story-next:hover .story-next__title { letter-spacing: normal; }
+}
+@keyframes storyLineGlow {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+
+/* 섹션별 대체 배경색 (사진이 없을 때만 보임) */
+.story--01 { background-color: #1d2220; }
+.story--02 { background-color: #2a1f1d; }
+.story--03 { background-color: #3a2216; }
+.story--04 { background-color: #1c1d4a; }
+.story--05 { background-color: #8a6a72; }
+
+/* 섹션 제목 (골드) */
+.story__title {
+  margin-bottom: var(--gap-2xl);
+  font-family: var(--noto-serif);   /* 판타지 분위기의 명조체 */
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  /* ★ 위는 밝은 금색 → 아래는 진한 금색 그라데이션 글씨 */
+  color: var(--lst-1750);           /* 그라데이션을 지원하지 않는 브라우저용 */
+  background: linear-gradient(180deg, #fff6dc 0%, var(--lst-1750) 45%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* 글씨 둘레에 어두운 그림자 → 밝은 배경 위에서도 또렷하게 */
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+
+/* 첫 섹션은 제목과 본문 사이가 더 넓음 (시안 기준) */
+.story--01 .story__title { margin-bottom: 14rem; }
+
+/* 본문 */
+.story__text {
+  max-width: 85rem;
+  font-size: var(--font-body-lg);
+  font-weight: 500;
+  line-height: 1.6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* 마지막 섹션 : 제목은 위, 큰 문구는 아래 */
+.story--05 { justify-content: space-between; padding-top: var(--gap-3xl); }
+.story--05::before {
+  background: linear-gradient(to bottom, rgba(11, 13, 22, 0) 50%, rgba(11, 13, 22, 0.35) 100%);
+}
+
+.story__closing {
+  font-size: var(--font-h2);        /* ★ 글씨 크기 : 더 줄이려면 var(--font-h3) */
+  font-weight: 500;
+  line-height: 1.4;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .story { min-height: 40rem; }
+  .story--01 .story__title { margin-bottom: 8rem; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .story { min-height: 34rem; }
+  .story__title { margin-bottom: var(--gap-lg); }
+  .story--01 .story__title { margin-bottom: 4rem; }
+  .story__text { font-size: var(--font-body); line-height: 1.7; }
+}

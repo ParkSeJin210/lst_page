@@ -3,114 +3,795 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08090d" />
     <title>LOSTARK | RAID</title>
-    <link rel="stylesheet" href="css/raid.css" />
+
+    <!-- 웹폰트 : Inter, Noto Sans KR, Noto Serif (+ 한글용 Noto Serif KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;500&family=Noto+Serif+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS : 변수 → 공통 → 페이지 순서로 불러옵니다 -->
+    <link rel="stylesheet" href="css/variables.css?v=20261215" />
+    <link rel="stylesheet" href="css/common.css?v=20261215b" />
+    <link rel="stylesheet" href="css/raid.css?v=20261215b" />
   </head>
-  <body>
-    <!-- 상단 고정 내비게이션 -->
-    <header class="site-header">
-      <a class="logo" href="index.html" aria-label="LOSTARK 메인">LOSTARK</a>
-      <nav class="main-nav" aria-label="메인 메뉴">
-        <a href="world.html" class="active">WORLD</a>
-        <a href="raid.html">RAID</a>
-        <a href="content.html">CONTENT</a>
-        <a href="class.html">CLASS</a>
-        <a
-          class="game-start"
-          href="https://lostark.game.onstove.com/"
-          target="_blank"
-          rel="noopener"
-          >GAME START</a
+
+  <body data-page="raid">
+    <!-- ===================== 헤더 ===================== -->
+    <header class="header">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo">LOSTARK</a>
+
+        <!-- 햄버거 버튼 (모바일에서만 보임) -->
+        <button
+          type="button"
+          class="header__toggle"
+          aria-expanded="false"
+          aria-controls="gnb"
+          aria-label="메뉴 열기"
         >
-      </nav>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="메뉴 열기"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
-      </button>
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="gnb" id="gnb" aria-label="주 메뉴">
+          <ul class="gnb__list">
+            <li>
+              <a href="world.html" class="gnb__link" data-page="world">WORLD</a>
+            </li>
+            <li>
+              <a href="raid.html" class="gnb__link" data-page="raid">RAID</a>
+            </li>
+            <li>
+              <a href="content.html" class="gnb__link" data-page="content"
+                >CONTENT</a
+              >
+            </li>
+            <li>
+              <a href="class.html" class="gnb__link" data-page="class">CLASS</a>
+            </li>
+          </ul>
+          <!-- 실제 게임 실행 링크로 바꿔 쓰세요 -->
+          <a href="#" class="header__start">GAME START</a>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <!-- 보스 선택 영역 -->
-      <section class="raid-list" id="raid-list" aria-label="레이드 보스 선택">
-        <div class="boss-grid">
-          <a
-            class="boss-card"
-            href="#kazeros"
-            aria-label="카제로스 레이드 소개"
-          >
-            <img src="images/boss-card-1.jpg" alt="카제로스 이미지" />
-            <span class="boss-card-title">종막<br />최후의 날</span>
-          </a>
-          <a class="boss-card" href="#serka" aria-label="세르카 레이드 소개">
-            <img src="images/boss-card-2.jpg" alt="고통의 마녀 세르카 이미지" />
-            <span class="boss-card-title accent-red"
-              >고통의 마녀<br />세르카</span
+      <h1 class="sr-only">RAID - 그림자 레이드 · 카제로스 레이드</h1>
+
+      <!-- ===================== 레이드 목록 (4칸 비주얼) ===================== -->
+      <!-- 사진을 클릭하면 해당 레이드 상세 내용이 모달(팝업)로 열립니다 -->
+      <section class="raid-intro" aria-label="레이드 목록">
+        <ul class="raid-intro__list">
+          <li class="raid-intro__item raid-intro__item--kazeros">
+            <button
+              type="button"
+              class="raid-intro__link"
+              data-modal="raid-kazeros"
+              aria-haspopup="dialog"
             >
-          </a>
-          <a
-            class="boss-card"
-            href="#arsenos"
-            aria-label="아르세노스 레이드 소개"
-          >
-            <img
-              src="images/boss-card-3.jpg"
-              alt="지평의 성당 아르세노스 이미지"
-            />
-            <span class="boss-card-title">지평의 성당</span>
-          </a>
-          <a
-            class="boss-card"
-            href="#belgarth"
-            aria-label="벨가르틴 레이드 소개"
-          >
-            <img
-              src="images/boss-card-4.jpg"
-              alt="죽음의 계율자 벨가르틴 이미지"
-            />
-            <span class="boss-card-title muted"
-              >죽음의 계율자<br />벨가르틴</span
+              <img
+                class="raid-intro__img"
+                src="assets/images/raid/intro-kazeros.jpg"
+                alt=""
+              />
+              <span class="raid-intro__name">종막<br />최후의 날</span>
+            </button>
+          </li>
+          <li class="raid-intro__item raid-intro__item--serka">
+            <button
+              type="button"
+              class="raid-intro__link"
+              data-modal="raid-serka"
+              aria-haspopup="dialog"
             >
-          </a>
-        </div>
+              <img
+                class="raid-intro__img"
+                src="assets/images/raid/intro-serka.jpg"
+                alt=""
+              />
+              <span class="raid-intro__name">고통의 마녀<br />세르카</span>
+            </button>
+          </li>
+          <li class="raid-intro__item raid-intro__item--arsenos">
+            <button
+              type="button"
+              class="raid-intro__link"
+              data-modal="raid-arsenos"
+              aria-haspopup="dialog"
+            >
+              <img
+                class="raid-intro__img"
+                src="assets/images/raid/intro-arsenos.jpg"
+                alt=""
+              />
+              <span class="raid-intro__name">지평의 성당</span>
+            </button>
+          </li>
+          <li class="raid-intro__item raid-intro__item--belgardin">
+            <button
+              type="button"
+              class="raid-intro__link"
+              data-modal="raid-belgardin"
+              aria-haspopup="dialog"
+            >
+              <img
+                class="raid-intro__img"
+                src="assets/images/raid/intro-belgardin.jpg"
+                alt=""
+              />
+              <span class="raid-intro__name">죽음의 계율자<br />벨가르딘</span>
+            </button>
+          </li>
+        </ul>
       </section>
 
-      <!-- 각 보스 소개: 원본 시안의 패널 이미지를 유지 -->
-      <section class="boss-section" id="kazeros" aria-label="카제로스 소개">
-        <img
-          src="images/kazeros-reference.jpg"
-          alt="심연의 군주 대악마 카제로스 레이드 소개와 플레이 장면"
-        />
-      </section>
-      <section class="boss-section" id="serka" aria-label="세르카 소개">
-        <img
-          src="images/serka-reference.jpg"
-          alt="고통의 마녀 세르카 레이드 소개와 플레이 장면"
-        />
-      </section>
-      <section class="boss-section" id="arsenos" aria-label="아르세노스 소개">
-        <img
-          src="images/arsenos-reference.jpg"
-          alt="황혼의 대주교 아르세노스 레이드 소개와 플레이 장면"
-        />
-      </section>
-      <section class="boss-section" id="belgarth" aria-label="벨가르딘 소개">
-        <img
-          src="images/belgarth-reference.jpg"
-          alt="죽음의 계율자 벨가르딘 레이드 소개와 플레이 장면"
-        />
-      </section>
+      <!-- ===================== 레이드 상세 모달 ===================== -->
+      <!-- <dialog> 는 평소엔 숨겨져 있다가 raid.js 가 열어줍니다.
+         dialog 의 id 와 위 버튼의 data-modal 값이 같아야 합니다.
+         보스 소개 글은 모두 화면 왼쪽에 배치됩니다. -->
+
+      <!-- 카제로스 -->
+      <dialog
+        class="raid-modal"
+        id="raid-kazeros"
+        aria-labelledby="title-kazeros"
+      >
+        <button type="button" class="raid-modal__close" aria-label="닫기">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <article class="raid raid--kazeros">
+          <!-- ★ 모달 배경 사진 자리 (파일 이름이 다르면 src 만 바꾸세요) -->
+          <img
+            class="raid__bg"
+            src="assets/images/raid/kazeros-bg.jpg"
+            alt=""
+          />
+          <div class="raid__content">
+            <h2
+              class="raid__title"
+              id="title-kazeros"
+            >
+              <span class="raid__title-line reveal-line">심연의 군주, <em>대악마</em></span>
+              <span class="raid__title-line reveal-line">카제로스</span>
+            </h2>
+            <p class="raid__desc">
+              <span class="raid__line reveal-line"
+                >태초의 혼돈 속에서 태어나 페트라니아에 질서를 세운 심연의 군주
+                카제로스.</span
+              >
+              <span class="raid__line reveal-line"
+                >악마들을 창조하고 혼돈의 세계를 지배한</span
+              >
+              <span class="raid__line reveal-line"
+                >그는 아크라시아의 근원적인 힘인 아크를 탐내기 시작했다.</span
+              >
+              <span class="raid__line reveal-line"
+                >사슬전쟁에서 패배해 육체가 봉인되었지만,</span
+              >
+              <span class="raid__line reveal-line"
+                >그의 부활을 향한 계획은 멈추지 않았다.</span
+              >
+              <span class="raid__line reveal-line"
+                >오랜 세월 끝에 다시 깨어난 카제로스는 악마 군단과 함께
+                아크라시아를 위협하고,</span
+              >
+              <span class="raid__line reveal-line"
+                >마침내 모험가들과 최후의 대결을 맞이하게 된다.</span
+              >
+            </p>
+            <p class="raid__quote">
+              <span class="raid__quote-line reveal-line">두 세계의 운명을 결정할 마지막 전쟁</span>
+              <span class="raid__quote-line reveal-line">심연의 군주와의 결전이 시작된다.</span>
+            </p>
+          </div>
+          <!-- ★ 난이도 배지 이미지 자리 : 직접 만든 배지 이미지(글자 포함)를 넣습니다.
+             파일 이름이 다르면 src 만 바꾸세요. alt 는 화면에 안 보이는 설명 글입니다. -->
+          <ul
+            class="raid__levels reveal-line" 
+            aria-label="난이도별 입장 아이템 레벨"
+          >
+            <li class="level level--normal">
+              <img
+                class="level__img"
+                src="assets/images/raid/kazeros-level-normal.png"
+                alt="노말 난이도 아이템 레벨 Lv.1710"
+              />
+            </li>
+            <li class="level level--hard">
+              <img
+                class="level__img"
+                src="assets/images/raid/kazeros-level-hard.png"
+                alt="하드 난이도 아이템 레벨 Lv.1730"
+              />
+            </li>
+            <li class="raid__emblem">
+              <img
+                src="assets/images/raid/kazeros-the-first.png"
+                alt="The FIRST"
+              />
+            </li>
+          </ul>
+        </article>
+
+        <!-- ===== 주요 지역 : 배경과 오른쪽 글은 멈춰 있고, 왼쪽 전투 장면만 위로 올라갑니다 ===== -->
+        <section class="raid-region" aria-label="주요 지역">
+          <!-- ★ 고정 배경 사진 자리 -->
+          <div class="raid-region__bg-wrap" aria-hidden="true">
+            <img
+              class="raid-region__bg"
+              src="assets/images/raid/kazeros-region-bg.jpg"
+              alt=""
+            />
+          </div>
+
+          <div class="raid-region__item">
+            <!-- ★ 전투 장면 자리 : 스크롤하면 사진이 1 → 2 → 3 순서로 올라갑니다.
+                 사진을 더 넣으려면 figure 덩어리를 복사해서 아래에 붙이세요. -->
+            <div class="raid-region__shots">
+              <!-- 전투 장면 1 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/kazeros-shot-01.jpg"
+                  alt="카제로스 레이드 전투 장면 1"
+                />
+              </figure>
+              <!-- 전투 장면 2 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/kazeros-shot-02.jpg"
+                  alt="카제로스 레이드 전투 장면 2"
+                />
+              </figure>
+              <!-- 전투 장면 3 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/kazeros-shot-03.jpg"
+                  alt="카제로스 레이드 전투 장면 3"
+                />
+              </figure>
+            </div>
+            <!-- 오른쪽 글 : 스크롤을 내리는 만큼 한 줄씩 나타납니다 (raid.js)
+                 줄을 추가하려면 <span class="reveal-line">한 줄</span> 을 더 넣으세요 -->
+            <div class="raid-region__text">
+              <p class="raid-region__label reveal-line">주요 지역</p>
+              <h3 class="raid-region__gate reveal-line">1관문 / 2관문</h3>
+              <p class="raid-region__name reveal-line">
+                군주의 알현실 / 심연의 대지
+              </p>
+              <p class="raid-region__desc">
+                <span class="reveal-line"
+                  >드높은 디아스페로의 정상에 위치한 알현실은 붉은 달의 기운이
+                  가장 강대한 장소이자 모든 악마들을 창조하고 지배하는
+                  심연의군주,</span
+                >
+                <span class="reveal-line"
+                  >카제로스만을 위해 준비된 공간입니다.</span
+                >
+                <span class="raid-region__gap" aria-hidden="true"></span>
+                <span class="reveal-line"
+                  >카제로스가 하늘을 뒤틀어 만들어 낸 대지는 심연의 기운으로
+                  만들어진 죽음만이 가득합니다.</span
+                >
+                <span class="reveal-line"
+                  >이곳은 오직 적을 척살하기 위한 거대한 전장.</span
+                >
+                <span class="reveal-line"
+                  >그 중심에서 카제로스가 당신을 기다립니다.</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+      </dialog>
+
+      <!-- 세르카 -->
+      <dialog class="raid-modal" id="raid-serka" aria-labelledby="title-serka">
+        <button type="button" class="raid-modal__close" aria-label="닫기">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <article class="raid raid--serka">
+          <!-- ★ 모달 배경 사진 자리 (파일 이름이 다르면 src 만 바꾸세요) -->
+          <img class="raid__bg" src="assets/images/raid/serka-bg.jpg" alt="" />
+          <div class="raid__content">
+            <h2
+              class="raid__title"
+              id="title-serka"
+            >
+              <span class="raid__title-line reveal-line">고통의 마녀</span>
+              <span class="raid__title-line reveal-line">세르카</span>
+            </h2>
+            <p class="raid__subtitle reveal-line">
+              고통을 즐기는 마녀, 세르카
+            </p>
+            <p class="raid__desc">
+              <span class="raid__line reveal-line"
+                >카제로스의 죽음 이후 모습을 드러낸 태초부터 존재한 자,
+                세르카.</span
+              >
+              <span class="raid__line reveal-line"
+                >황혼교단과 함께 슈샤이어의 빙결의 성소를 습격한 그녀는
+                신성한</span
+              >
+              <span class="raid__line reveal-line"
+                >장소를 피로 물들이고 시리우스의 권능을 빼앗으려 한다.</span
+              >
+              <span class="raid__line reveal-line"
+                >타인의 고통에서 희열을 느끼는 잔혹한 마녀. 그러나 그녀의
+                아름다운</span
+              >
+              <span class="raid__line reveal-line"
+                >모습 뒤에는 더욱 끔찍한 존재가 숨어 있었다.</span
+              >
+            </p>
+            <p class="raid__quote">
+              <span class="raid__quote-line reveal-line">그녀의 육체는 껍데기일 뿐, <em>진정한 공포는 이제 시작된다.</em></span>
+            </p>
+          </div>
+          <!-- ★ 난이도 배지 이미지 자리 : 직접 만든 배지 이미지(글자 포함)를 넣습니다.
+             파일 이름이 다르면 src 만 바꾸세요. alt 는 화면에 안 보이는 설명 글입니다. -->
+          <ul
+            class="raid__levels reveal-line" 
+            aria-label="난이도별 입장 아이템 레벨"
+          >
+            <li class="level level--normal">
+              <img
+                class="level__img"
+                src="assets/images/raid/serka-level-normal.png"
+                alt="노말 난이도 아이템 레벨 Lv.1710"
+              />
+            </li>
+            <li class="level level--hard">
+              <img
+                class="level__img"
+                src="assets/images/raid/serka-level-hard.png"
+                alt="하드 난이도 아이템 레벨 Lv.1730"
+              />
+            </li>
+            <li class="level level--nightmare">
+              <img
+                class="level__img"
+                src="assets/images/raid/serka-level-nightmare.png"
+                alt="나이트메어 난이도 아이템 레벨 Lv.1740"
+              />
+            </li>
+          </ul>
+        </article>
+
+        <!-- ===== 주요 지역 : 배경과 오른쪽 글은 멈춰 있고, 왼쪽 전투 장면만 위로 올라갑니다 ===== -->
+        <section class="raid-region" aria-label="주요 지역">
+          <!-- ★ 고정 배경 사진 자리 -->
+          <div class="raid-region__bg-wrap" aria-hidden="true">
+            <img
+              class="raid-region__bg"
+              src="assets/images/raid/serka-region-bg.jpg"
+              alt=""
+            />
+          </div>
+
+          <div class="raid-region__item">
+            <!-- ★ 전투 장면 자리 : 스크롤하면 사진이 1 → 2 → 3 순서로 올라갑니다.
+                 사진을 더 넣으려면 figure 덩어리를 복사해서 아래에 붙이세요. -->
+            <div class="raid-region__shots">
+              <!-- 전투 장면 1 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/serka-shot-01.jpg"
+                  alt="세르카 레이드 전투 장면 1"
+                />
+              </figure>
+              <!-- 전투 장면 2 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/serka-shot-02.jpg"
+                  alt="세르카 레이드 전투 장면 2"
+                />
+              </figure>
+              <!-- 전투 장면 3 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/serka-shot-03.jpg"
+                  alt="세르카 레이드 전투 장면 3"
+                />
+              </figure>
+            </div>
+            <!-- 오른쪽 글 : 스크롤을 내리는 만큼 한 줄씩 나타납니다 (raid.js)
+                 줄을 추가하려면 <span class="reveal-line">한 줄</span> 을 더 넣으세요 -->
+            <div class="raid-region__text">
+              <p class="raid-region__label reveal-line">주요 지역</p>
+              <h3 class="raid-region__gate reveal-line">1관문 / 2관문</h3>
+              <p class="raid-region__name reveal-line">빙결의 성소</p>
+              <p class="raid-region__desc">
+                <span class="reveal-line"
+                  >시리우스 교단의 최본단인 빙결의 성소는</span
+                >
+                <span class="reveal-line"
+                  >빙결의 사제들이 시리우스 신을 모시는 신성한 장소로, 이곳 가장
+                  깊은 곳에는 시리우스 신의 권능이 안치되어 있습니다.</span
+                >
+                <span class="raid-region__gap" aria-hidden="true"></span>
+                <span class="reveal-line">이곳에 온 그 누구도,</span>
+                <span class="reveal-line"
+                  >이 고요한 성소가 끔찍한 학살의 현장이 되어</span
+                >
+                <span class="reveal-line"
+                  >짙은 혼돈으로 물들 것이라고는 상상하지 못했습니다.</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+      </dialog>
+
+      <!-- 아르세노스 (지평의 성당) -->
+      <dialog
+        class="raid-modal"
+        id="raid-arsenos"
+        aria-labelledby="title-arsenos"
+      >
+        <button type="button" class="raid-modal__close" aria-label="닫기">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <article class="raid raid--arsenos">
+          <!-- ★ 모달 배경 사진 자리 (파일 이름이 다르면 src 만 바꾸세요) -->
+          <img
+            class="raid__bg"
+            src="assets/images/raid/arsenos-bg.jpg"
+            alt=""
+          />
+          <div class="raid__content">
+            <h2
+              class="raid__title"
+              id="title-arsenos"
+            >
+              <span class="raid__title-line reveal-line">황혼의 대주교</span>
+              <span class="raid__title-line reveal-line">아르세노스</span>
+            </h2>
+            <p class="raid__subtitle reveal-line">
+              거짓된 신앙, 순종의 종
+            </p>
+            <p class="raid__desc">
+              <span class="raid__line reveal-line"
+                >카제로스 이후 황혼교단의 지평의 성당을 이끄는 대주교
+                아르세노스.</span
+              >
+              <span class="raid__line reveal-line"
+                >그는 루페온의 이름을 내세워 사람들에게 새로운 신앙을
+                강요하고,</span
+              >
+              <span class="raid__line reveal-line"
+                >거대한 종소리로 주민들의 정신을 지배했다.</span
+              >
+              <span class="raid__line reveal-line"
+                >그의 축복은 구원이 아닌 세뇌였으며, 순종하지 않는
+                자들에게는</span
+              >
+              <span class="raid__line reveal-line"
+                >가혹한 심판만이 기다리고 있었다.</span
+              >
+              <span class="raid__line reveal-line"
+                >마침내 모험가들은 거짓된 신앙 뒤에 감춰진 진실을
+                마주하고,</span
+              >
+              <span class="raid__line reveal-line"
+                >지평의 성당 최상층에서 아르세노스의 지배에 맞선다.</span
+              >
+            </p>
+            <p class="raid__quote">
+              <span class="raid__quote-line reveal-line">울려 퍼지는 종소리, 그 뒤에 감춰진 것은 구원이 아닌 지배였다.</span>
+            </p>
+          </div>
+          <!-- ★ 난이도 배지 이미지 자리 : 직접 만든 배지 이미지(글자 포함)를 넣습니다.
+             파일 이름이 다르면 src 만 바꾸세요. alt 는 화면에 안 보이는 설명 글입니다. -->
+          <ul
+            class="raid__levels reveal-line" 
+            aria-label="단계별 입장 아이템 레벨"
+          >
+            <li class="level level--normal">
+              <img
+                class="level__img"
+                src="assets/images/raid/arsenos-level-1.png"
+                alt="1단계 아이템 레벨 Lv.1710"
+              />
+            </li>
+            <li class="level level--hard">
+              <img
+                class="level__img"
+                src="assets/images/raid/arsenos-level-2.png"
+                alt="2단계 아이템 레벨 Lv.1720"
+              />
+            </li>
+            <li class="level level--nightmare">
+              <img
+                class="level__img"
+                src="assets/images/raid/arsenos-level-3.png"
+                alt="3단계 아이템 레벨 Lv.1750"
+              />
+            </li>
+          </ul>
+        </article>
+
+        <!-- ===== 주요 지역 : 배경과 오른쪽 글은 멈춰 있고, 왼쪽 전투 장면만 위로 올라갑니다 ===== -->
+        <section class="raid-region" aria-label="주요 지역">
+          <!-- ★ 고정 배경 사진 자리 -->
+          <div class="raid-region__bg-wrap" aria-hidden="true">
+            <img
+              class="raid-region__bg"
+              src="assets/images/raid/arsenos-region-bg.jpg"
+              alt=""
+            />
+          </div>
+
+          <div class="raid-region__item">
+            <!-- ★ 전투 장면 자리 : 스크롤하면 사진이 1 → 2 → 3 순서로 올라갑니다.
+                 사진을 더 넣으려면 figure 덩어리를 복사해서 아래에 붙이세요. -->
+            <div class="raid-region__shots">
+              <!-- 전투 장면 1 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/arsenos-shot-01.jpg"
+                  alt="지평의 성당 전투 장면 1"
+                />
+              </figure>
+              <!-- 전투 장면 2 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/arsenos-shot-02.jpg"
+                  alt="지평의 성당 전투 장면 2"
+                />
+              </figure>
+              <!-- 전투 장면 3 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/arsenos-shot-03.jpg"
+                  alt="지평의 성당 전투 장면 3"
+                />
+              </figure>
+            </div>
+            <!-- 오른쪽 글 : 스크롤을 내리는 만큼 한 줄씩 나타납니다 (raid.js)
+                 줄을 추가하려면 <span class="reveal-line">한 줄</span> 을 더 넣으세요 -->
+            <div class="raid-region__text">
+              <p class="raid-region__label reveal-line">주요 지역</p>
+              <h3 class="raid-region__gate reveal-line">1관 문 / 2관문</h3>
+              <p class="raid-region__name reveal-line">지평의 성당</p>
+              <p class="raid-region__desc">
+                <span class="reveal-line"
+                  >거대하고 신성한 종탑은 지평의 성당의 중심에 자리하고
+                  있습니다.</span
+                >
+                <span class="reveal-line"
+                  >황혼의 대주교, 아르세노스는 이곳을 직접 관리하며 구원의
+                  종소리를 퍼뜨립니다.</span
+                >
+                <span class="raid-region__gap" aria-hidden="true"></span>
+                <span class="reveal-line"
+                  >실마엘의 힘으로 신체를 강화한 아르세노스가 신의 심판을
+                  자처합니다.</span
+                >
+                <span class="reveal-line"
+                  >한때 구원이라 일컬어지던 종소리는 이제 왜곡된 신성과 광기로
+                  물들어 있습니다.
+                </span>
+              </p>
+            </div>
+          </div>
+        </section>
+      </dialog>
+
+      <!-- 벨가르딘 -->
+      <dialog
+        class="raid-modal"
+        id="raid-belgardin"
+        aria-labelledby="title-belgardin"
+      >
+        <button type="button" class="raid-modal__close" aria-label="닫기">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <article class="raid raid--belgardin">
+          <!-- ★ 모달 배경 사진 자리 (파일 이름이 다르면 src 만 바꾸세요) -->
+          <img
+            class="raid__bg"
+            src="assets/images/raid/belgardin-bg.jpg"
+            alt=""
+          />
+          <div class="raid__content">
+            <h2
+              class="raid__title"
+              id="title-belgardin"
+            >
+              <span class="raid__title-line reveal-line">죽음의 계율자</span>
+              <span class="raid__title-line reveal-line">벨가르딘</span>
+            </h2>
+            <p class="raid__subtitle reveal-line">
+              죽음조차 거부한 집념
+            </p>
+            <p class="raid__desc">
+              <span class="raid__line reveal-line"
+                >한때 세이크리아의 성자였던 벨가르딘.</span
+              >
+              <span class="raid__line reveal-line"
+                >사랑하는 이자벨라를 잃은 그는 그녀를 되살리기 위해</span
+              >
+              <span class="raid__line reveal-line"
+                >금단의 사령술에 손을 뻗었다.</span
+              >
+              <span class="raid__line reveal-line"
+                >죽음 이후에도 사라지지 않은 그의 집념은 태초부터</span
+              >
+              <span class="raid__line reveal-line"
+                >존재한 자의 정신마저 잠식했고, 마침내 카다룸 제도에서</span
+              >
+              <span class="raid__line reveal-line"
+                >망자들의 영혼을 모아 금단의 의식을 펼치기에 이른다.</span
+              >
+            </p>
+            <p class="raid__quote">
+              <span class="raid__quote-line reveal-line">그가 바라는 것은 오직 하나, <em>이자벨라의 부활이었다.</em></span>
+            </p>
+          </div>
+          <!-- ★ 난이도 배지 이미지 자리 : 직접 만든 배지 이미지(글자 포함)를 넣습니다.
+             파일 이름이 다르면 src 만 바꾸세요. alt 는 화면에 안 보이는 설명 글입니다. -->
+          <ul
+            class="raid__levels reveal-line" 
+            aria-label="난이도별 입장 아이템 레벨"
+          >
+            <li class="level level--normal">
+              <img
+                class="level__img"
+                src="assets/images/raid/belgardin-level-normal.png?v=2"
+                alt="노말 난이도 아이템 레벨 Lv.1750"
+              />
+            </li>
+            <li class="level level--hard">
+              <img
+                class="level__img"
+                src="assets/images/raid/belgardin-level-hard.png?v=2"
+                alt="하드 난이도 아이템 레벨 Lv.1770"
+              />
+            </li>
+            <li class="level level--nightmare">
+              <img
+                class="level__img"
+                src="assets/images/raid/belgardin-level-nightmare.png?v=2"
+                alt="나이트메어 난이도 아이템 레벨 Lv.1780"
+              />
+            </li>
+          </ul>
+        </article>
+
+        <!-- ===== 주요 지역 : 배경과 오른쪽 글은 멈춰 있고, 왼쪽 전투 장면만 위로 올라갑니다 ===== -->
+        <section class="raid-region" aria-label="주요 지역">
+          <!-- ★ 고정 배경 사진 자리 -->
+          <div class="raid-region__bg-wrap" aria-hidden="true">
+            <img
+              class="raid-region__bg"
+              src="assets/images/raid/belgardin-region-bg.jpg"
+              alt=""
+            />
+          </div>
+
+          <div class="raid-region__item">
+            <!-- ★ 전투 장면 자리 : 스크롤하면 사진이 1 → 2 → 3 순서로 올라갑니다.
+                 사진을 더 넣으려면 figure 덩어리를 복사해서 아래에 붙이세요. -->
+            <div class="raid-region__shots">
+              <!-- 전투 장면 1 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/belgardin-shot-01.jpg"
+                  alt="벨가르딘 레이드 전투 장면 1"
+                />
+              </figure>
+              <!-- 전투 장면 2 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/belgardin-shot-02.jpg"
+                  alt="벨가르딘 레이드 전투 장면 2"
+                />
+              </figure>
+              <!-- 전투 장면 3 -->
+              <figure class="raid-region__shot reveal-line">
+                <img
+                  src="assets/images/raid/belgardin-shot-03.jpg"
+                  alt="벨가르딘 레이드 전투 장면 3"
+                />
+              </figure>
+            </div>
+            <!-- 오른쪽 글 : 스크롤을 내리는 만큼 한 줄씩 나타납니다 (raid.js)
+                 줄을 추가하려면 <span class="reveal-line">한 줄</span> 을 더 넣으세요 -->
+            <div class="raid-region__text">
+              <p class="raid-region__label reveal-line">주요 지역</p>
+              <h3 class="raid-region__gate reveal-line">1관문 / 2관문</h3>
+              <p class="raid-region__name reveal-line">
+                거룩한 안식의 묘원 / 크라그마의 사멸지
+              </p>
+              <p class="raid-region__desc">
+                <span class="reveal-line"
+                  >카다룸 제도에 위치한 거룩한 안식의 묘원은 예로부터 영혼들의
+                  안식처로 여겨졌습니다.</span
+                >
+                <span class="reveal-line"
+                  >벨가르딘의 연인, 이자벨라의 유해가 안치된 곳이자</span
+                >
+                <span class="reveal-line"
+                  >세이크리아의 수많은 위인들이 잠들어 있는 성스러운 장소이기도
+                  합니다.</span
+                >
+                <span class="raid-region__gap" aria-hidden="true"></span>
+                <span class="reveal-line"
+                  >그러나 벨가르딘은 수많은 영혼들을 제물 삼아 이곳에서 금단의
+                  의식을 치렀고,</span
+                >
+                <span class="reveal-line"
+                  >잠들어 있던 이자벨라의 영혼을 강제로 깨워
+                  부활시켰습니다.</span
+                >
+                <span class="reveal-line"
+                  >이제 이곳은, 더 이상 안식처가 아닙니다.</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+      </dialog>
     </main>
 
-    <footer class="site-footer">
-      <a href="#top" class="back-top">BACK TO TOP ↑</a>
-      <span>LOSTARK RAID</span>
-      <span>© Smilegate RPG. Fan-made landing page concept.</span>
+    <!-- ===================== 푸터 ===================== -->
+    <footer class="footer">
+      <div class="inner footer__inner">
+        <p class="footer__logo">LOSTARK</p>
+        <ul class="footer__nav">
+          <li><a href="world.html">WORLD</a></li>
+          <li><a href="raid.html">RAID</a></li>
+          <li><a href="content.html">CONTENT</a></li>
+          <li><a href="class.html">CLASS</a></li>
+        </ul>
+        <p class="footer__copy">
+          본 사이트는 Figma Education 학습용 포트폴리오입니다. 게임 관련
+          이미지와 명칭의 저작권은 Smilegate RPG에 있습니다.
+        </p>
+      </div>
     </footer>
-    <script src="js/raid.js"></script>
+
+    <script src="js/common.js?v=20261215"></script>
+    <script src="js/raid.js?v=20261215b"></script>
   </body>
 </html>

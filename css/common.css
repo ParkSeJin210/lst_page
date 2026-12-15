@@ -1,0 +1,395 @@
+/* =========================================================
+   common.css — 모든 페이지 공통
+   1. 폰트   2. 리셋   3. 공통 유틸   4. 헤더(모든 페이지 통일)   5. 버튼   6. 푸터
+   ========================================================= */
+
+/* ---------- 1. 폰트 ---------- */
+/* Heir of Light 폰트 파일을 assets/fonts 폴더에 넣으면 자동 적용됩니다.
+   파일이 없으면 Noto Serif KR로 대체 표시됩니다. */
+@font-face {
+  font-family: "Heir of Light";
+  src: url("../assets/fonts/HeirofLightRegular.woff2") format("woff2"),
+       url("../assets/fonts/HeirofLightRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- 2. 리셋 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 부드러운 스크롤/전환을 끔 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+body {
+  font-family: var(--noto-sans-kr);
+  font-size: var(--font-body);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--white);
+  word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게 */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol { list-style: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* 키보드 이동 시 포커스 표시 */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* 페이지 전환 : 들어올 때 서서히 나타나고, data-transition 링크로 나갈 때 서서히 어두워짐 */
+body { animation: pageFadeIn 0.6s ease-out; }
+body.is-leaving { opacity: 0; transition: opacity 0.5s ease-in; }
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+}
+
+/* 스크롤하면 아래에서 떠오르는 효과
+   HTML 요소에 data-reveal 을 붙이면 화면에 들어올 때 올라옵니다 (common.js).
+   style="--reveal-delay: 0.2s" 로 순서대로 나오게 할 수 있습니다.
+   (.js 는 자바스크립트가 켜져 있을 때만 숨김 → 꺼져 있으면 그냥 보임) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* 컴퓨터에서 '애니메이션 효과'를 꺼 둔 경우 : 움직임은 빼고 서서히 나타나기만 */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { transform: none; transition: opacity 0.9s ease-out !important; }
+}
+
+/* ---------- 3. 공통 유틸 ---------- */
+/* 가운데 정렬 컨테이너 : 화면 폭 - 좌우 여백 과 컨테이너 폭 중 작은 값 */
+.inner {
+  width: min(var(--container-width), 100% - var(--margin-side) * 2);
+  margin-inline: auto;
+}
+
+/* 화면에는 안 보이고 스크린리더만 읽는 텍스트 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* PC에서만 줄바꿈 (태블릿·모바일은 자연스럽게 줄바꿈) */
+@media (max-width: 1199px) {
+  .br-pc { display: none; }
+}
+
+/* 이미지 파일이 아직 없을 때 (common.js 가 클래스를 붙임) */
+img.is-missing { visibility: hidden; }
+
+/* ---------- 4. 헤더 (모든 페이지 공통) ----------
+   - 모든 페이지 : 어두운 배경 + 흰 글씨
+   - 메인 페이지(header--overlay) : 처음엔 투명해서 배경 사진이 비치고,
+     스크롤하면 다른 페이지와 같은 어두운 배경이 됩니다.
+   배치 : [로고] ............ [WORLD RAID CONTENT CLASS] [GAME START 블록] */
+.header {
+  /* ★ 헤더 색상은 여기서 한 번에 바꾸세요 */
+  --header-bg: rgba(11, 13, 22, 0.92);           /* 헤더 배경 */
+  --start-bg: linear-gradient(135deg, rgba(99, 127, 174, 0.92), rgba(48, 36, 63, 0.92));      /* GAME START */
+  --start-bg-hover: linear-gradient(135deg, rgba(198, 164, 106, 0.95), rgba(108, 24, 32, 0.9)); /* GAME START 호버 */
+
+  position: sticky;          /* 스크롤해도 화면 위에 붙어 있음 */
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  color: var(--white);
+  background: var(--header-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition);
+}
+
+.header__inner {
+  display: flex;
+  align-items: stretch;      /* GAME START 블록이 헤더 높이만큼 늘어나도록 */
+  height: 100%;
+  padding-left: var(--gap-3xl);
+}
+
+/* 왼쪽 로고 (텍스트) */
+.header__logo {
+  display: flex;
+  align-items: center;
+  font-family: var(--noto-serif);
+  font-size: var(--font-header-logo);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 메뉴 + GAME START 묶음 : 오른쪽으로 밀기 */
+.gnb {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+}
+
+.gnb__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-28);
+}
+
+.gnb__link {
+  position: relative;
+  font-family: var(--noto-sans-kr);
+  font-size: var(--font-body-lg);
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transition: color var(--transition);
+}
+
+/* 호버 · 현재 페이지 : 골드 글씨 + 아래 골드 라인 */
+.gnb__link:hover,
+.gnb__link.is-active { color: var(--lst-1750); }
+.gnb__link.is-active { font-weight: 700; }
+
+.gnb__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.375rem;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-gold);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+.gnb__link:hover::after,
+.gnb__link:focus-visible::after,
+.gnb__link.is-active::after { transform: scaleX(1); }
+
+/* GAME START : 오른쪽 끝 꽉 찬 블록 버튼 */
+.header__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16rem;
+  margin-left: var(--gap-3xl);   /* 메뉴와 블록 사이 간격 */
+  padding-inline: var(--gap-3xl);
+  font-family: var(--noto-serif);
+  font-size: var(--font-header-logo);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  background: var(--start-bg);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  transition: background var(--transition);
+}
+.header__start:hover { background: var(--start-bg-hover); }
+
+/* ---------- 메인 페이지 : 사진 위에 겹치는 투명 헤더 ---------- */
+.header--overlay {
+  position: fixed;           /* 사진 위에 떠 있도록 */
+  left: 0;
+  right: 0;
+  /* 위쪽만 살짝 어둡게 → 사진이 밝아도 글씨가 보임 */
+  background: linear-gradient(to bottom, rgba(11, 13, 22, 0.55), rgba(11, 13, 22, 0));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 스크롤하거나 모바일 메뉴를 열면 다른 페이지와 같은 색 (common.js) */
+.header--overlay.is-scrolled,
+.header--overlay.is-menu-open {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- 햄버거 버튼 (모바일에서만 보임) ---------- */
+.header__toggle {
+  display: none;
+  width: var(--touch);
+  height: var(--touch);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+.header__toggle span {
+  display: block;
+  width: var(--icon-lg);
+  height: 2px;
+  background: var(--white);
+  transition: transform var(--transition), opacity var(--transition);
+}
+/* 메뉴가 열리면 X 모양 */
+.header__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(0.4375rem) rotate(45deg); }
+.header__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.header__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-0.4375rem) rotate(-45deg); }
+
+/* Tablet : 같은 배치, 크기만 줄임 */
+@media (max-width: 1199px) {
+  .header__inner { padding-left: var(--margin-side); }
+  .gnb__list { gap: var(--gap-lg); }
+  .gnb__link { font-size: var(--font-body); }
+  .header__start {
+    min-width: 0;
+    margin-left: var(--gap-xl);
+    padding-inline: var(--gap-lg);
+  }
+}
+
+/* Mobile : 햄버거 + 아래로 펼쳐지는 어두운 메뉴 패널 */
+@media (max-width: 767px) {
+  .header__inner {
+    align-items: center;
+    justify-content: space-between;
+    padding-right: var(--gap-sm);
+  }
+  .header__toggle { display: flex; }
+
+  .gnb {
+    display: none;               /* 닫힌 상태 */
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    margin-left: 0;
+    padding: var(--gap-sm) var(--margin-side) var(--gap-xl);
+    background: var(--lst-main);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.35);
+  }
+  .gnb.is-open { display: flex; }
+
+  .gnb__list { flex-direction: column; align-items: stretch; gap: 0; }
+
+  .gnb__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch);
+    font-size: var(--font-body-lg);
+    text-shadow: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .gnb__link::after { display: none; }
+
+  .header__start {
+    margin: var(--gap-lg) 0 0;
+    padding: var(--space-12) 0;
+    font-size: var(--font-h4);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ---------- 5. 버튼 ---------- */
+/* 메인 배너의 "모험 시작하기" 버튼 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-md);
+  height: 3.375rem;
+  padding: 0 var(--space-28) 0 var(--space-32);
+  font-size: var(--font-button);
+  font-weight: 500;
+  color: var(--lst-main);
+  background: var(--lst-1730);
+  border-radius: var(--radius-xl);
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+.btn-primary svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  transition: transform var(--transition);
+}
+.btn-primary:hover {
+  background: var(--lst-1750);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.25);
+}
+.btn-primary:hover svg { transform: translateX(0.25rem); }
+.btn-primary:active { transform: translateY(1px); }
+
+@media (max-width: 767px) {
+  .btn-primary { height: var(--touch); }
+}
+
+/* ---------- 6. 푸터 ---------- */
+.footer {
+  padding-block: var(--gap-3xl);
+  color: var(--lst-text);
+  background: var(--lst-main);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-lg);
+}
+
+.footer__logo {
+  font-family: var(--noto-serif);
+  font-size: var(--font-h4);
+}
+
+.footer__nav {
+  display: flex;
+  gap: var(--gap-lg);
+  font-size: var(--font-body-sm);
+}
+.footer__nav a { transition: color var(--transition); }
+.footer__nav a:hover { color: var(--accent-gold); }
+
+.footer__copy {
+  width: 100%;
+  padding-top: var(--gap-lg);
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(240, 237, 229, 0.12);
+}
+
+@media (max-width: 767px) {
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}

@@ -1,313 +1,433 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LOSTARK | CLASS</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOSTARK | CLASS</title>
 
-    <!-- 구글 폰트 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;700&family=Noto+Serif:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+  <!-- 웹폰트 : Inter, Noto Sans KR, Noto Serif (+ 한글용 Noto Serif KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;500&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- CSS: 변수 → 공통 → CLASS 페이지 전용 -->
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/class.css" />
-  </head>
-  <body>
-    <!-- ==================== 헤더 영역 (다른 페이지와 동일) ==================== -->
-    <header class="header" id="header">
-      <div class="header__inner container">
-        <a href="index.html" class="header__logo">LOSTARK</a>
+  <!-- CSS : 변수 → 공통 → 페이지 순서로 불러옵니다 -->
+  <link rel="stylesheet" href="css/variables.css?v=20261215">
+  <link rel="stylesheet" href="css/common.css?v=20261215b">
+  <link rel="stylesheet" href="css/class.css?v=20261215">
+</head>
 
-        <button
-          class="header__toggle"
-          id="menuToggle"
-          type="button"
-          aria-label="메뉴 열기"
-          aria-expanded="false"
-          aria-controls="gnb"
-        >
-          <span class="header__toggle-bar"></span>
-          <span class="header__toggle-bar"></span>
-          <span class="header__toggle-bar"></span>
-        </button>
+<body data-page="class">
 
-        <nav class="gnb" id="gnb" aria-label="주요 메뉴">
-          <ul class="gnb__list">
-            <li><a href="world.html" class="gnb__link is-active">WORLD</a></li>
-            <li><a href="raid.html" class="gnb__link">RAID</a></li>
-            <li><a href="content.html" class="gnb__link">CONTENT</a></li>
-            <li><a href="class.html" class="gnb__link">CLASS</a></li>
-          </ul>
-          <a href="#" class="gnb__start">GAME START</a>
-        </nav>
-      </div>
-    </header>
+  <!-- ===================== 헤더 ===================== -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">LOSTARK</a>
 
-    <main>
-      <!--
-      ==================== 직업 선택 그리드 ====================
-      타일 하나 = 직업 하나입니다. (총 12개)
-      data-class 값이 js/class.js 의 CLASS_DATA 키와 같아야 모달에 내용이 나옵니다.
-      - 타일을 클릭하면 해당 직업 설명이 모달로 열립니다.
-      - 마지막 타일(스페셜리스트 남)은 세로로 길게(2줄) 차지합니다. (class-tile--tall)
-    -->
-      <section class="class-grid" aria-label="직업 목록">
-        <button type="button" class="class-tile" data-class="warrior-m">
-          <img
-            class="class-tile__bg"
-            src="images/warrior-m.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-warrior-m.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">전사 (남)</span>
-          </span>
-        </button>
+      <!-- 햄버거 버튼 (모바일에서만 보임) -->
+      <button type="button" class="header__toggle" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
 
-        <button type="button" class="class-tile" data-class="warrior-f">
-          <img
-            class="class-tile__bg"
-            src="images/warrior-f.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-warrior-f.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">전사 (여)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="fighter-m">
-          <img
-            class="class-tile__bg"
-            src="images/fighter-m.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-fighter-m.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">무도가 (남)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="fighter-f">
-          <img
-            class="class-tile__bg"
-            src="images/fighter-f.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-fighter-f.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">무도가 (여)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="assassin">
-          <img
-            class="class-tile__bg"
-            src="images/assassin.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-assassin.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">암살자</span>
-          </span>
-        </button>
-
-        <!-- 세로로 긴 타일 -->
-        <button
-          type="button"
-          class="class-tile class-tile--tall"
-          data-class="specialist-m"
-        >
-          <img
-            class="class-tile__bg"
-            src="images/specialist-m.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-specialist-m.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">스페셜리스트 (남)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="hunter-m">
-          <img
-            class="class-tile__bg"
-            src="images/hunter-m.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-hunter-m.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">헌터 (남)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="hunter-f">
-          <img
-            class="class-tile__bg"
-            src="images/hunter-f.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-hunter-f.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">헌터 (여)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="specialist-f">
-          <img
-            class="class-tile__bg"
-            src="images/specialist-f.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-specialist-f.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">스페셜리스트 (여)</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="mage">
-          <img
-            class="class-tile__bg"
-            src="images/mage.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-mage.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">마법사</span>
-          </span>
-        </button>
-
-        <button type="button" class="class-tile" data-class="guardian-knight">
-          <img
-            class="class-tile__bg"
-            src="images/guardian-knight.jpg"
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <span class="class-tile__info">
-            <img
-              class="class-tile__icon"
-              src="images/class/icon-guardian-knight.png"
-              alt=""
-              onerror="this.style.display = 'none'"
-            />
-            <span class="class-tile__name">가디언나이트</span>
-          </span>
-        </button>
-      </section>
-    </main>
-
-    <!--
-    ==================== 직업 설명 모달 ====================
-    비어 있는 틀입니다. 타일을 누르면 js/class.js 가 내용을 채우고 보여줍니다.
-    닫기: X 버튼 / 바깥(어두운 영역) 클릭 / ESC 키
-  -->
-    <div class="modal" id="classModal" hidden>
-      <div class="modal__overlay" data-close></div>
-
-      <div
-        class="modal__card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalTitle"
-      >
-        <button type="button" class="modal__close" data-close aria-label="닫기">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-            <path
-              d="M6 6l12 12M18 6L6 18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-
-        <div class="modal__head">
-          <img
-            class="modal__icon"
-            id="modalIcon"
-            src=""
-            alt=""
-            onerror="this.style.display = 'none'"
-          />
-          <h2 class="modal__title" id="modalTitle"></h2>
-        </div>
-
-        <p class="modal__desc" id="modalDesc"></p>
-
-        <!-- 전직(세부 직업) 아이콘 목록 -->
-        <ul class="modal__subs" id="modalSubs"></ul>
-      </div>
+      <nav class="gnb" id="gnb" aria-label="주 메뉴">
+        <ul class="gnb__list">
+          <li><a href="world.html" class="gnb__link" data-page="world">WORLD</a></li>
+          <li><a href="raid.html" class="gnb__link" data-page="raid">RAID</a></li>
+          <li><a href="content.html" class="gnb__link" data-page="content">CONTENT</a></li>
+          <li><a href="class.html" class="gnb__link" data-page="class">CLASS</a></li>
+        </ul>
+        <!-- 실제 게임 실행 링크로 바꿔 쓰세요 -->
+        <a href="#" class="header__start">GAME START</a>
+      </nav>
     </div>
+  </header>
 
-    <script src="js/main.js"></script>
-    <script src="js/class.js"></script>
-  </body>
+  <main>
+    <h1 class="sr-only">CLASS - 클래스 소개</h1>
+
+    <!-- ===================== 클래스 비주얼 ===================== -->
+    <!-- PC: 이름에 마우스를 올리면 / 모바일: 초상화를 누르면 소개 팝업이 뜹니다 -->
+    <section class="class-visual" aria-label="클래스 선택">
+      <ul class="class-visual__grid">
+        <li class="class-visual__item">
+          <a href="#class-warrior-m" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-warrior-m.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/warrior-m.png" alt="">
+              <span class="class-visual__name">전사 (남)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-warrior-f" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-warrior-f.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/warrior-f.png" alt="">
+              <span class="class-visual__name">전사 (여)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-fighter-m" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-fighter-m.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/fighter-m.png" alt="">
+              <span class="class-visual__name">무도가 (남)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-fighter-f" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-fighter-f.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/fighter-f.png" alt="">
+              <span class="class-visual__name">무도가 (여)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-assassin" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-assassin.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/assassin.png" alt="">
+              <span class="class-visual__name">암살자</span>
+            </span>
+          </a>
+        </li>
+        <!-- 오른쪽 세로로 긴 칸 -->
+        <li class="class-visual__item class-visual__item--tall">
+          <a href="#class-specialist-m" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-specialist-m.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/specialist-m.png" alt="">
+              <span class="class-visual__name">스페셜리스트 (남)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-hunter-m" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-hunter-m.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/hunter-m.png" alt="">
+              <span class="class-visual__name">헌터 (남)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-hunter-f" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-hunter-f.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/hunter-f.png" alt="">
+              <span class="class-visual__name">헌터 (여)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-specialist-f" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-specialist-f.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/specialist-f.png" alt="">
+              <span class="class-visual__name">스페셜리스트 (여)</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-mage" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-mage.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/mage.png" alt="">
+              <span class="class-visual__name">마법사</span>
+            </span>
+          </a>
+        </li>
+        <li class="class-visual__item">
+          <a href="#class-guardianknight" class="class-visual__link">
+            <img class="class-visual__img" src="assets/images/class/portrait-guardianknight.jpg" alt="">
+            <span class="class-visual__label">
+              <img class="class-visual__icon" src="assets/icons/class/guardianknight.png" alt="">
+              <span class="class-visual__name">가디언나이트</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== 팝업에 들어갈 클래스 소개 데이터 ===================== -->
+    <!-- hidden 속성 때문에 화면에는 보이지 않습니다.
+         class.js 가 여기 내용을 읽어서 팝업을 만듭니다. 글을 고치려면 여기만 수정하세요.
+         li 의 id(class-xxx)는 위 초상화 링크의 href(#class-xxx)와 같아야 합니다. -->
+    <div class="class-data" hidden>
+      <ul>
+          <li class="class-card" id="class-warrior-m">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/warrior-m.png" alt="">
+              <p class="class-card__name">전사 (남)</p>
+            </div>
+            <p class="class-card__desc">
+              전사 계열은 화끈한 파괴력과 안정적인 방어력을 가진 공수밸런스가 좋은 클래스 입니다.<br>
+              강력한 파괴력을 가진 버서커나 탱키한 방어능력을 가진 워로드, 묵직한 한방의 디스트로이어, 신앙의 힘을 이용해 적을 공격하며 동료를 서포트하는 홀리나이트로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="전사 (남) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-destroyer.png" alt=""></span>
+                <span class="class-sub__name">디스트로이어</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-warlord.png" alt=""></span>
+                <span class="class-sub__name">워로드</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-berserker.png" alt=""></span>
+                <span class="class-sub__name">버서커</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-holyknight.png" alt=""></span>
+                <span class="class-sub__name">홀리나이트</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-warrior-f">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/warrior-f.png" alt="">
+              <p class="class-card__name">전사 (여)</p>
+            </div>
+            <p class="class-card__desc">
+              전사 계열은 화끈한 파괴력과 안정적인 방어력을 가진 공수밸런스가 좋은 클래스 입니다.<br>
+              강력한 파괴력으로 전장을 휩쓰는 슬레이어, 신앙의 힘으로 전장을 수호하며 아군을 치유하는 발키리로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="전사 (여) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-slayer.png" alt=""></span>
+                <span class="class-sub__name">슬레이어</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-valkyrie.png" alt=""></span>
+                <span class="class-sub__name">발키리</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-fighter-f">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/fighter-f.png" alt="">
+              <p class="class-card__name">무도가 (여)</p>
+            </div>
+            <p class="class-card__desc">
+              무도가 계열은 빠른 스피드를 바탕으로 적들을 쉴새 없이 몰아치는 클래스입니다.<br>
+              내공에너지로 능력을 극대화 시키는 기공사, 기동성이 좋고 화려한 콤보 공격이 일품인 배틀마스터, 묵직한 한 방의 파괴력으로 적들을 몰아치는 인파이터, 또는 두 개의 스탠스를 상황에 맞게 변경하며 단숨에 적을 제압하는 창술사로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="무도가 (여) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-soulfist.png" alt=""></span>
+                <span class="class-sub__name">기공사</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-wardancer.png" alt=""></span>
+                <span class="class-sub__name">배틀마스터</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-scrapper.png" alt=""></span>
+                <span class="class-sub__name">인파이터</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-glaivier.png" alt=""></span>
+                <span class="class-sub__name">창술사</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-mage">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/mage.png" alt="">
+              <p class="class-card__name">마법사</p>
+            </div>
+            <p class="class-card__desc">
+              마법사는 신비로운 마법 스킬로 적들을 공격하는 원거리 클래스입니다.<br>
+              다양한 정령과 함께 강력한 마법으로 적을 제압하는 서머너, 화려한 마법과 신비로운 카드를 사용하며 현란한 움직임을 가진 아르카나, 성스러운 화음으로 적을 공격하고 파티원을 치유하며 서포트하는 바드, 세 가지 원소와 신비한 마력을 자유자재로 구사하는 소서리스로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="마법사 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-bard.png" alt=""></span>
+                <span class="class-sub__name">바드</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-summoner.png" alt=""></span>
+                <span class="class-sub__name">서머너</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-arcana.png" alt=""></span>
+                <span class="class-sub__name">아르카나</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-sorceress.png" alt=""></span>
+                <span class="class-sub__name">소서리스</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-fighter-m">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/fighter-m.png" alt="">
+              <p class="class-card__name">무도가 (남)</p>
+            </div>
+            <p class="class-card__desc">
+              무도가 계열은 빠른 스피드를 바탕으로 적들을 쉴새 없이 몰아치는 클래스입니다.<br>
+              질풍처럼 빠른 움직임으로 전장의 판도를 뒤집는 스트라이커, 파괴력과 기동성을 모두 겸비한 브레이커로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="무도가 (남) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-striker.png" alt=""></span>
+                <span class="class-sub__name">스트라이커</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-breaker.png" alt=""></span>
+                <span class="class-sub__name">브레이커</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-hunter-m">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/hunter-m.png" alt="">
+              <p class="class-card__name">헌터 (남)</p>
+            </div>
+            <p class="class-card__desc">
+              헌터는 거리를 두고 다양한 기술로 적들을 제압하는 원거리 클래스입니다.<br>
+              기계 활과 특수 화살로 적을 공격하는 호크아이, 세 가지 무기를 사용하여 상황에 따라 효과적인 전투를 만들어낼 수 있는 데빌헌터, 막강한 화력으로 화끈하게 적들을 제압하는 블래스터, 또는 첨단 기술의 집약체, 드론을 이용해 협동 전투를 수행하는 스카우터로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="헌터 (남) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-deadeye.png" alt=""></span>
+                <span class="class-sub__name">데빌헌터</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-artillerist.png" alt=""></span>
+                <span class="class-sub__name">블래스터</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-sharpshooter.png" alt=""></span>
+                <span class="class-sub__name">호크아이</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-machinist.png" alt=""></span>
+                <span class="class-sub__name">스카우터</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-hunter-f">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/hunter-f.png" alt="">
+              <p class="class-card__name">헌터 (여)</p>
+            </div>
+            <p class="class-card__desc">
+              헌터는 거리를 두고 다양한 기술로 적들을 제압하는 원거리 클래스입니다.<br>
+              스타일리쉬한 전투를 즐길 수 있는 건슬링어로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="헌터 (여) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-gunslinger.png" alt=""></span>
+                <span class="class-sub__name">건슬링어</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-assassin">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/assassin.png" alt="">
+              <p class="class-card__name">암살자</p>
+            </div>
+            <p class="class-card__desc">
+              암살자는 재빠른 움직임과 다채로운 공격을 통해 적들을 습격하는 근거리 클래스입니다.<br>
+              세 개의 검을 사용해 숨 쉴 틈 없는 공격을 난사하는 블레이드, 내면의 악마성을 해방해 무참히 적들을 휩쓸어버리는 데모닉, 단검과 그림자 스킬을 사용해 적에게 극한의 공포를 선사하는 리퍼, 사신의 힘으로 적들의 영혼을 수확하는 소울이터로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="암살자 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-deathblade.png" alt=""></span>
+                <span class="class-sub__name">블레이드</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-shadowhunter.png" alt=""></span>
+                <span class="class-sub__name">데모닉</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-reaper.png" alt=""></span>
+                <span class="class-sub__name">리퍼</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-souleater.png" alt=""></span>
+                <span class="class-sub__name">소울이터</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-specialist-f">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/specialist-f.png" alt="">
+              <p class="class-card__name">스페셜리스트 (여)</p>
+            </div>
+            <p class="class-card__desc">
+              스페셜리스트는 자연과 소통하여 고유 기술로 적을 제압하는 클래스입니다.<br>
+              환영의 힘으로 신수를 불러내고 전략적으로 파티원을 지원해 주는 도화가, 변덕스러운 날씨를 다루고 우산을 이용하여 전장을 제압하는 기상술사, 다양한 환수의 힘을 이용해 전장의 판도를 바꾸는 환수사로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="스페셜리스트 (여) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-artist.png" alt=""></span>
+                <span class="class-sub__name">도화가</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-aeromancer.png" alt=""></span>
+                <span class="class-sub__name">기상술사</span>
+              </li>
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-wildsoul.png" alt=""></span>
+                <span class="class-sub__name">환수사</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-guardianknight">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/guardianknight.png" alt="">
+              <p class="class-card__name">가디언나이트</p>
+            </div>
+            <p class="class-card__desc">
+              가디언나이트는 엠버레스의 힘을 계승하여 가디언의 날개와 화염의 힘을 사용할 수 있습니다.<br>
+              거대한 할버드로 묵직하고 강력한 공격을 하는 가디언나이트로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="가디언나이트 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-guardianknight.png" alt=""></span>
+                <span class="class-sub__name">가디언나이트</span>
+              </li>
+            </ul>
+          </li>
+          <li class="class-card" id="class-specialist-m">
+            <div class="class-card__head">
+              <img class="class-card__icon" src="assets/icons/class/specialist-m.png" alt="">
+              <p class="class-card__name">스페셜리스트 (남)</p>
+            </div>
+            <p class="class-card__desc">
+              스페셜리스트는 자연과 소통하여 고유 기술로 적을 제압하는 클래스입니다.<br>
+              강력한 환영술을 기반으로 시, 공간을 다루는 차원술사로 전직할 수 있습니다.
+            </p>
+            <ul class="class-card__subs class-subs" aria-label="스페셜리스트 (남) 전직 클래스">
+              <li class="class-sub">
+                <span class="class-sub__hex"><img src="assets/icons/class/sub-dimension.png" alt=""></span>
+                <span class="class-sub__name">차원술사</span>
+              </li>
+            </ul>
+          </li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- ===================== 푸터 ===================== -->
+  <footer class="footer">
+    <div class="inner footer__inner">
+      <p class="footer__logo">LOSTARK</p>
+      <ul class="footer__nav">
+        <li><a href="world.html">WORLD</a></li>
+        <li><a href="raid.html">RAID</a></li>
+        <li><a href="content.html">CONTENT</a></li>
+        <li><a href="class.html">CLASS</a></li>
+      </ul>
+      <p class="footer__copy">본 사이트는 Figma Education 학습용 포트폴리오입니다. 게임 관련 이미지와 명칭의 저작권은 Smilegate RPG에 있습니다.</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js?v=20261215"></script>
+  <script src="js/class.js?v=20261215"></script>
+</body>
 </html>

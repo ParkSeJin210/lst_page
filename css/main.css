@@ -1,0 +1,88 @@
+/* =========================================================
+   main.css — 메인(index) 페이지 : 메인 배너
+   ========================================================= */
+
+.hero {
+  /* ★ 글자 위치 조절 : 이 값이 작을수록 글자가 아래로 내려갑니다 (화면 아래와 버튼 사이 여백) */
+  --hero-text-bottom: 4.5rem;
+
+  position: relative;
+  display: flex;
+  align-items: flex-end;   /* 글은 아래쪽에 배치 (위쪽은 배경 속 로고 자리) */
+  min-height: calc(55.625rem + var(--header-height)); /* 시안 배너 890px + 헤더 높이 (헤더가 사진 위에 겹침) */
+  color: var(--white);
+  overflow: hidden;
+  background: #35577e;      /* 사진이 없을 때 보이는 배경색 */
+}
+
+/* ★ 배경 사진 : 섹션 전체를 꽉 채움 (사진은 index.html 의 <img class="hero__bg">) */
+.hero__bg {
+  position: absolute;
+  inset: 0;                 /* 위·오른쪽·아래·왼쪽 0 → 섹션 크기 그대로 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* 비율을 유지하면서 빈틈없이 채움 (넘치는 부분은 잘림) */
+  object-position: center;
+}
+
+/* 글자가 잘 보이도록 아주 옅은 어두운 막 (사진 위, 글자 아래) */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(11, 13, 22, 0.18);
+}
+
+/* 메인 배너는 일반 컨테이너(1280px)보다 넓게 배치됨 (시안: 좌측 242px) */
+.hero__inner {
+  position: relative;
+  z-index: 2;               /* 사진과 어두운 막보다 위에 글자 표시 */
+  width: min(89.75rem, 100% - var(--margin-side) * 2);
+  margin-inline: auto;
+  padding-bottom: var(--hero-text-bottom);
+}
+
+/* 새로운 운명이 깨어나는 곳 */
+.hero__title {
+  font-family: var(--heir-of-light);
+  font-size: var(--font-display);
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 모험은 지금부터 시작된다. */
+.hero__subtitle {
+  margin-top: var(--gap-2xl);
+  font-size: var(--font-h2);
+  font-weight: 400;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.hero__desc {
+  margin-top: var(--gap-xl);
+  font-size: var(--font-body);
+  line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.hero .btn-primary { margin-top: var(--gap-xl); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  /* 화면이 좁아져 사진 양옆이 잘릴 때 로고가 있는 왼쪽을 우선 보여줌 */
+  /* 높이를 조금 키워서 사진 속 로고와 글자가 겹치지 않게 */
+  .hero { min-height: calc(48rem + var(--header-height)); --hero-text-bottom: 2.5rem; }
+  .hero__bg { object-position: 30% center; }
+  .hero__subtitle { margin-top: var(--gap-xl); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  /* 화면 높이에 맞춤 (주소창 높이를 고려한 svh 사용) */
+  .hero { min-height: 100svh; --hero-text-bottom: 2rem; }
+  .hero__subtitle { margin-top: var(--gap-lg); }
+  .hero__desc br { display: none; }
+}

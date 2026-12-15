@@ -1,118 +1,246 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10111a" />
-    <title>LOSTARK | CONTENT</title>
-    <link rel="stylesheet" href="css/content.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="logo" href="#" aria-label="LOSTARK 메인">LOSTARK</a>
-      <nav class="main-nav" aria-label="메인 메뉴">
-        <a href="world.html">WORLD</a>
-        <a href="raid.html" class="active">RAID</a>
-        <a href="content.html">CONTENT</a>
-        <a href="class.html">CLASS</a>
-        <a href="#" class="gnb__start">GAME START</a>
-      </nav>
-      <button
-        class="menu-toggle"
-        aria-label="메뉴 열기"
-        aria-expanded="false"
-        type="button"
-      >
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOSTARK | CONTENT</title>
+
+  <!-- 웹폰트 : Inter, Noto Sans KR, Noto Serif (+ 한글용 Noto Serif KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;500&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS : 변수 → 공통 → 페이지 순서로 불러옵니다 -->
+  <link rel="stylesheet" href="css/variables.css?v=20261215">
+  <link rel="stylesheet" href="css/common.css?v=20261215b">
+  <link rel="stylesheet" href="css/content.css?v=20261215">
+</head>
+
+<body data-page="content">
+
+  <!-- ===================== 헤더 ===================== -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">LOSTARK</a>
+
+      <!-- 햄버거 버튼 (모바일에서만 보임) -->
+      <button type="button" class="header__toggle" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기">
         <span></span><span></span><span></span>
       </button>
-    </header>
 
-    <main class="content-page">
-      <section class="content-guide" id="raid-content">
-        <div class="section-inner">
-          <h1>콘텐츠 길잡이</h1>
-          <div class="category-row">
-            <h2>엔드 콘텐츠</h2>
-            <div class="tabs" role="tablist" aria-label="엔드 콘텐츠 종류">
-              <button
-                class="tab"
-                role="tab"
-                id="tab-shadow"
-                aria-selected="true"
-                aria-controls="panel-end"
-                data-tab="0"
-              >
-                그림자 레이드
-              </button>
-              <button
-                class="tab"
-                role="tab"
-                id="tab-kazeros"
-                aria-selected="false"
-                aria-controls="panel-end"
-                data-tab="1"
-              >
-                카제로스 레이드
-              </button>
-              <button
-                class="tab"
-                role="tab"
-                id="tab-legion"
-                aria-selected="false"
-                aria-controls="panel-end"
-                data-tab="2"
-              >
-                군단장 레이드
-              </button>
-              <button
-                class="tab"
-                role="tab"
-                id="tab-abyss"
-                aria-selected="false"
-                aria-controls="panel-end"
-                data-tab="3"
-              >
-                어비스 던전
-              </button>
+      <nav class="gnb" id="gnb" aria-label="주 메뉴">
+        <ul class="gnb__list">
+          <li><a href="world.html" class="gnb__link" data-page="world">WORLD</a></li>
+          <li><a href="raid.html" class="gnb__link" data-page="raid">RAID</a></li>
+          <li><a href="content.html" class="gnb__link" data-page="content">CONTENT</a></li>
+          <li><a href="class.html" class="gnb__link" data-page="class">CLASS</a></li>
+        </ul>
+        <!-- 실제 게임 실행 링크로 바꿔 쓰세요 -->
+        <a href="#" class="header__start">GAME START</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide">
+      <!-- ★ 배경 사진 자리 (파일 이름이 다르면 src 만 바꾸세요) -->
+      <img class="guide__bg" src="assets/images/content/guide-bg.jpg" alt="">
+
+      <div class="guide__inner">
+        <h1 class="guide__title">콘텐츠 길잡이</h1>
+
+        <!-- ===================== 엔드 콘텐츠 (탭) ===================== -->
+        <div class="guide__group">
+          <div class="guide__head">
+            <h2 class="guide__subtitle">엔드 콘텐츠</h2>
+
+            <!-- 탭 버튼 : aria-controls 값과 아래 패널 id 가 같아야 합니다 -->
+            <div class="tabs" role="tablist" aria-label="엔드 콘텐츠 분류">
+              <button type="button" class="tabs__btn is-active" role="tab" id="tab-shadow" aria-selected="true" aria-controls="panel-shadow">그림자 레이드</button>
+              <button type="button" class="tabs__btn" role="tab" id="tab-kazeros" aria-selected="false" aria-controls="panel-kazeros" tabindex="-1">카제로스 레이드</button>
+              <button type="button" class="tabs__btn" role="tab" id="tab-legion" aria-selected="false" aria-controls="panel-legion" tabindex="-1">군단장 레이드</button>
+              <button type="button" class="tabs__btn" role="tab" id="tab-abyss" aria-selected="false" aria-controls="panel-abyss" tabindex="-1">어비스 던전</button>
             </div>
           </div>
-          <div
-            class="end-panel"
-            id="panel-end"
-            role="tabpanel"
-            aria-labelledby="tab-shadow"
-          >
-            <div class="end-cards" id="end-cards" aria-live="polite"></div>
+
+          <!-- 탭 패널 1 : 그림자 레이드 -->
+          <div class="tab-panel" id="panel-shadow" role="tabpanel" aria-labelledby="tab-shadow">
+            <ul class="card-grid">
+              <li class="card">
+                <a href="raid.html#raid-belgardin" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/shadow-belgardin.jpg" alt=""></div>
+                  <p class="card__name">죽음의 계율자, 벨가르딘</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="raid.html#raid-serka" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/shadow-serka.jpg" alt=""></div>
+                  <p class="card__name">고통의 마녀, 세르카</p>
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <div class="core-heading" id="core-content">핵심 콘텐츠</div>
-          <div class="core-cards">
-            <a class="core-card" href="#core-content">
-              <img src="images/core-1.jpg" alt="혼돈의 균열" />
-              <span>혼돈의 균열</span>
-            </a>
-            <a class="core-card" href="#core-content">
-              <img src="images/core-2.jpg" alt="가디언 토벌" />
-              <span>가디언 토벌</span>
-            </a>
-            <a class="core-card" href="#core-content">
-              <img src="images/core-3.jpg" alt="원정 콘텐츠" />
-              <span>원정 / 증명 / 지옥</span>
-            </a>
-            <a class="core-card" href="#core-content">
-              <img src="images/core-4.jpg" alt="필드 콘텐츠" />
-              <span>필드 모험 콘텐츠</span>
-            </a>
+          <!-- 탭 패널 2 : 카제로스 레이드 -->
+          <div class="tab-panel" id="panel-kazeros" role="tabpanel" aria-labelledby="tab-kazeros" hidden>
+            <ul class="card-grid">
+              <li class="card">
+                <a href="raid.html#raid-kazeros" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/kazeros-final.jpg" alt=""></div>
+                  <p class="card__name">종막 : 최후의 날</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/kazeros-act4.jpg" alt=""></div>
+                  <p class="card__name">4막 : 파멸의 성채</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/kazeros-act3.jpg" alt=""></div>
+                  <p class="card__name">3막 : 칠흑, 폭풍의 밤</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/kazeros-act2.jpg" alt=""></div>
+                  <p class="card__name">2막 : 부유하는 악몽의 진혼곡</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/kazeros-act1.jpg" alt=""></div>
+                  <p class="card__name">1막 : 대지를 부수는 업화의 궤적</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/kazeros-prologue.jpg" alt=""></div>
+                  <p class="card__name">서막 : 붉어진 백야의 나선</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 탭 패널 3 : 군단장 레이드 -->
+          <div class="tab-panel" id="panel-legion" role="tabpanel" aria-labelledby="tab-legion" hidden>
+            <ul class="card-grid">
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/legion-kamen.jpg" alt=""></div>
+                  <p class="card__name">어둠군단장, 카멘</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/legion-illiakan.jpg" alt=""></div>
+                  <p class="card__name">질병군단장, 일리아칸</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/legion-abrelshud.jpg" alt=""></div>
+                  <p class="card__name">몽환군단장, 아브렐슈드</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/legion-kouku.jpg" alt=""></div>
+                  <p class="card__name">광기군단장, 쿠크세이튼</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/legion-biackiss.jpg" alt=""></div>
+                  <p class="card__name">욕망군단장, 비아키스</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/legion-valtan.jpg" alt=""></div>
+                  <p class="card__name">마수군단장, 발탄</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 탭 패널 4 : 어비스 던전 -->
+          <div class="tab-panel" id="panel-abyss" role="tabpanel" aria-labelledby="tab-abyss" hidden>
+            <ul class="card-grid">
+              <li class="card">
+                <a href="raid.html#raid-arsenos" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/abyss-cathedral.jpg" alt=""></div>
+                  <p class="card__name">지평의 성당</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/abyss-ivory-tower.jpg" alt=""></div>
+                  <p class="card__name">혼돈의 상아탑</p>
+                </a>
+              </li>
+              <li class="card">
+                <a href="#" class="card__link">
+                  <div class="card__thumb"><img src="assets/images/content/abyss-kayangel.jpg" alt=""></div>
+                  <p class="card__name">카양겔</p>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
-    </main>
 
-    <footer class="site-footer">
-      <span class="footer-logo">LOSTARK</span>
-      <span>LOSTARK CONTENT GUIDE · FAN-MADE DESIGN</span>
-      <a href="#">TOP ↑</a>
-    </footer>
-    <script src="js/content.js"></script>
-  </body>
+        <!-- ===================== 핵심 콘텐츠 ===================== -->
+        <div class="guide__group">
+          <div class="guide__head">
+            <h2 class="guide__subtitle">핵심 콘텐츠</h2>
+          </div>
+          <ul class="card-grid">
+            <li class="card">
+              <a href="#" class="card__link">
+                <div class="card__thumb"><img src="assets/images/content/core-chaos-rift.jpg" alt=""></div>
+                <p class="card__name">혼돈의 균열</p>
+              </a>
+            </li>
+            <li class="card">
+              <a href="#" class="card__link">
+                <div class="card__thumb"><img src="assets/images/content/core-guardian.jpg" alt=""></div>
+                <p class="card__name">가디언 토벌</p>
+              </a>
+            </li>
+            <li class="card">
+              <a href="#" class="card__link">
+                <div class="card__thumb"><img src="assets/images/content/core-trial.jpg" alt=""></div>
+                <p class="card__name">천상 / 증명 / 지옥</p>
+              </a>
+            </li>
+            <li class="card">
+              <a href="#" class="card__link">
+                <div class="card__thumb"><img src="assets/images/content/core-hourglass.jpg" alt=""></div>
+                <p class="card__name">할의 모래시계</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 푸터 ===================== -->
+  <footer class="footer">
+    <div class="inner footer__inner">
+      <p class="footer__logo">LOSTARK</p>
+      <ul class="footer__nav">
+        <li><a href="world.html">WORLD</a></li>
+        <li><a href="raid.html">RAID</a></li>
+        <li><a href="content.html">CONTENT</a></li>
+        <li><a href="class.html">CLASS</a></li>
+      </ul>
+      <p class="footer__copy">본 사이트는 Figma Education 학습용 포트폴리오입니다. 게임 관련 이미지와 명칭의 저작권은 Smilegate RPG에 있습니다.</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js?v=20261215"></script>
+  <script src="js/content.js?v=20261215"></script>
+</body>
 </html>

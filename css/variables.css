@@ -1,38 +1,44 @@
-/* =====================================================
-   variables.css
-   Figma Variables(Modes)를 CSS 변수로 옮긴 파일입니다.
-   - 기본(:root)          = Desktop (1920px 기준)
-   - @media 1024px 이하   = Tablet  (768px 기준)
-   - @media 767px 이하    = Mobile  (390px 기준)
-   값을 바꾸고 싶으면 이 파일만 수정하면 전체 사이트에 반영됩니다.
-   ===================================================== */
+/* =========================================================
+   variables.css — Figma Variables → CSS 변수
+   ---------------------------------------------------------
+   피그마의 Modes(Desktop / Tablet / Mobile)를 미디어쿼리로 나눴습니다.
+   - Desktop : 1200px 이상   (시안 기준 1920px)
+   - Tablet  : 768 ~ 1199px  (시안 기준 768px)
+   - Mobile  : 767px 이하    (시안 기준 390px)
 
-/* ---------- 1) Desktop (기본값) ---------- */
+   ※ 원본 export 파일은 세 모드가 하나의 :root 안에 연달아 적혀 있어서
+     마지막(Mobile) 값만 적용되는 문제가 있었습니다. 그래서
+     Desktop 값은 :root에, 달라지는 값만 미디어쿼리에 다시 적었습니다.
+   ※ 이름 정리: --4 → --space-4, --sm → --icon-sm (다른 변수와 헷갈리지 않게)
+   ========================================================= */
+
 :root {
-  /* 색상 */
-  --lst-1730: #fff0d8;
+  /* ---------- color : 레이드 테마 (숫자 = 입장 아이템 레벨) ---------- */
+  --lst-1730: #fff0d8;   /* 카제로스 : 크림 */
   --lst-1730-2: #482024;
   --lst-1730-3: #482024;
-  --lst-1730-4: #6c1820;
-  --lst-1740: #e65b58;
+  --lst-1730-4: #6c1820; /* 하드 난이도 배지 붉은색 */
+  --lst-1740: #e65b58;   /* 세르카 : 레드 */
   --lst-1740-2: #c94345;
   --lst-1740-3: #e7dde4;
   --lst-1740-4: #ff6969;
-  --lst-1750: #f3dca9;
+  --lst-1750: #f3dca9;   /* 아르세노스 : 골드 */
   --lst-1750-2: #e6c47f;
   --lst-1750-3: #f1e7d5;
   --lst-1750-4: #f4d18c;
-  --lst-1780: #30243f;
+  --lst-1780: #30243f;   /* 벨가르딘 : 퍼플 */
   --lst-1780-2: #665078;
   --lst-1780-3: #403b48;
   --lst-1780-4: #8b315c;
-  --lst-main: #0b0d16;
-  --lst-text: #f0ede5;
-  --lst-accent: #637fae;
-  --lst-point: #c6a56b;
+
+  /* ---------- color : 사이트 공통 ---------- */
+  --lst-main: #0b0d16;   /* 가장 어두운 배경 / 헤더 글자 */
+  --lst-text: #f0ede5;   /* 어두운 배경 위 글자 */
+  --lst-accent: #637fae; /* 노말 난이도 블루 */
+  --lst-point: #c6a56b;  /* WORLD 섹션 제목 골드 */
   --lst-sub: #171e30;
   --white: #ffffff;
-  --accent-gold: #c6a46a;
+  --accent-gold: #c6a46a; /* 활성 탭, 호버 강조 */
   --bg-base: #f7f5ef;
   --bg-surface: #eaede5;
   --border-default: #e5e3dc;
@@ -41,15 +47,22 @@
   --text-primary: #333b35;
   --text-secondary: #747873;
 
-  /* 아이콘 크기 */
-  --sm: 1rem;
-  --md: 1.25rem;
-  --lg: 1.5rem;
-  --xl: 2rem;
-  --touch: 2.75rem;
+  /* ---------- font ---------- */
+  /* Heir of Light는 웹폰트가 아니므로 assets/fonts 에 파일을 넣어야 합니다 (common.css @font-face 참고) */
+  --heir-of-light: "Heir of Light", "Noto Serif KR", serif;
+  --inter: "Inter", "Noto Sans KR", sans-serif;
+  --noto-sans-kr: "Noto Sans KR", sans-serif;
+  --noto-serif: "Noto Serif", "Noto Serif KR", serif;
 
-  /* 레이아웃 */
-  --container-width: 80rem;
+  /* ---------- icon (Figma: icon / number) ---------- */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-xl: 2rem;
+  --touch: 2.75rem;      /* 터치 최소 크기 (햄버거 버튼 등) */
+
+  /* ---------- layout ---------- */
+  --container-width: 80rem;   /* 1280px */
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;
   --gap-md: 1rem;
@@ -58,32 +71,36 @@
   --gap-2xl: 3rem;
   --gap-3xl: 4rem;
   --gap-4xl: 5rem;
-  --margin-side: 20rem;
-  --screen-width: 120rem;
+  /* Figma 값은 20rem(1920 기준 양쪽 320px)이지만, 컨테이너가 가운데 정렬되면 1920에서 자동으로 320px이 됩니다.
+     20rem을 최소 여백으로 쓰면 1200~1600px 화면에서 내용이 너무 좁아져서 최소 여백 2.5rem으로 둡니다. */
+  --margin-side: 2.5rem;
+  --screen-width: 120rem;     /* 1920px */
   --section-spacing: 7.5rem;
 
-  /* 간격(Spacing) / 라운드 */
-  --4: 0.25rem;
-  --8: 0.5rem;
-  --12: 0.75rem;
-  --14: 0.875rem;
-  --16: 1rem;
-  --18: 1.125rem;
-  --24: 1.5rem;
-  --28: 1.75rem;
-  --32: 2rem;
-  --36: 2.25rem;
-  --48: 3rem;
-  --64: 4rem;
-  --96: 6rem;
-  --radius-xs: var(--4);
-  --radius-md: var(--8);
-  --radius-lg: var(--12);
-  --radius-xl: var(--16);
-  --radius-2xl: var(--24);
+  /* ---------- spacing (Figma: Spacing / number) ---------- */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-16: 1rem;
+  --space-18: 1.125rem;
+  --space-24: 1.5rem;
+  --space-28: 1.75rem;
+  --space-32: 2rem;
+  --space-36: 2.25rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+
+  /* ---------- radius ---------- */
+  --radius-xs: var(--space-4);
+  --radius-md: var(--space-8);
+  --radius-lg: var(--space-12);
+  --radius-xl: var(--space-16);
+  --radius-2xl: var(--space-24);
   --radius-full: 62.4375rem;
 
-  /* 글자 크기(Typography) */
+  /* ---------- typography (Figma: Topography / number) ---------- */
   --font-caption: 0.75rem;
   --font-body-sm: 0.875rem;
   --font-body: 1rem;
@@ -98,23 +115,20 @@
   --font-h1: 3rem;
   --font-display: 4rem;
 
-  /* 폰트 패밀리 (Figma의 font 변수 + 대체 폰트) */
-  --heir-of-light: "Heir of Light", "Noto Serif KR", serif;
-  --inter: "Inter", sans-serif;
-  --noto-sans-kr: "Noto Sans KR", sans-serif;
-  --noto-serif: "Noto Serif", "Noto Serif KR", serif;
-
-  /* 헤더 높이 (Figma 시안: 1920px 기준 약 106px) */
-  --header-height: 6.625rem;
+  /* ---------- 컴포넌트 전용 값 ----------
+     Figma 변수에는 없지만 시안에서 직접 측정한 값입니다. */
+  --header-height: 6.625rem;  /* 헤더 높이 106px */
+  --class-card-bg: #222a3b;   /* CLASS 소개 카드 배경 */
+  --level-size: 11rem;        /* 레이드 난이도 원형 배지 크기 */
+  --transition: 0.25s ease;   /* 호버 전환 속도 */
 }
 
-/* ---------- 2) Tablet (768px 시안) ---------- */
-@media (max-width: 1024px) {
+/* =========================== Tablet =========================== */
+@media (max-width: 1199px) {
   :root {
-    /* 태블릿에서만 달라지는 색상 */
     --primary-green: #203f32b2;
 
-    --xl: 1.75rem;
+    --icon-xl: 1.75rem;
 
     --container-width: 44rem;
     --gap-lg: 1.25rem;
@@ -126,10 +140,10 @@
     --screen-width: 48rem;
     --section-spacing: 5rem;
 
-    --4: 0.1875rem;
-    --24: 1.25rem;
-    --28: 1.25rem;
-    --radius-xl: var(--14);
+    --space-4: 0.1875rem;
+    --space-24: 1.25rem;
+    --space-28: 1.25rem;
+    --radius-xl: var(--space-14);
     --radius-2xl: 1.25rem;
 
     --font-body-xl: 1rem;
@@ -138,21 +152,22 @@
     --font-h3: 1.5rem;
     --font-header-logo: 1.5rem;
     --font-caption-title: 2.25rem;
+    --font-h2: 2.25rem;
     --font-h1: 2.5rem;
     --font-display: 3.25rem;
 
     --header-height: 4.5rem;
+    --level-size: 8rem;
   }
 }
 
-/* ---------- 3) Mobile (390px 시안) ---------- */
+/* =========================== Mobile =========================== */
 @media (max-width: 767px) {
   :root {
-    /* 모바일에서만 달라지는 색상 */
     --primary-green: #203f3299;
 
-    --md: 1.125rem;
-    --xl: 1.5rem;
+    --icon-md: 1.125rem;
+    --icon-xl: 1.5rem;
     --touch: 3rem;
 
     --container-width: 22.375rem;
@@ -166,12 +181,12 @@
     --screen-width: 24.375rem;
     --section-spacing: 3rem;
 
-    --4: 0.125rem;
-    --24: 1.25rem;
-    --28: 1.5rem;
+    --space-4: 0.125rem;
+    --space-24: 1.25rem;
+    --space-28: 1.5rem;
     --radius-lg: 0.625rem;
-    --radius-xl: var(--12);
-    --radius-2xl: var(--16);
+    --radius-xl: var(--space-12);
+    --radius-2xl: var(--space-16);
 
     --font-body-sm: 0.8125rem;
     --font-body-xl: 0.875rem;
@@ -186,6 +201,7 @@
     --font-h1: 2rem;
     --font-display: 2.25rem;
 
-    --header-height: 3.5rem;
+    --header-height: 3.75rem;
+    --level-size: 6.5rem;
   }
 }
