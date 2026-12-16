@@ -64,8 +64,9 @@
 .class-visual__item--tall .class-visual__icon { width: 8rem; height: 8rem; }
 
 .class-visual__name {
+  font-family: var(--heir-of-light);   /* 큰 제목 글꼴 통일 */
   font-size: var(--font-h2);
-  font-weight: 300;
+  font-weight: 700;
   line-height: 1.2;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
@@ -148,7 +149,7 @@
   gap: var(--gap-sm);
 }
 .class-pop__icon { width: 2.75rem; height: 2.75rem; object-fit: contain; }
-.class-pop__name { font-size: var(--font-h4); font-weight: 500; }
+.class-pop__name { font-family: var(--heir-of-light); font-size: var(--font-h4); font-weight: 700; }
 
 .class-pop__desc {
   margin-top: var(--gap-md);
@@ -185,7 +186,7 @@
   .class-visual__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; }
   .class-visual__icon,
   .class-visual__item--tall .class-visual__icon { width: 2rem; height: 2rem; }
-  .class-visual__name { font-size: var(--font-body-sm); font-weight: 400; }
+  .class-visual__name { font-size: var(--font-body-sm); }
 
   /* 모바일 팝업 : 글자와 아이콘 조금 작게 */
   .class-pop { padding: var(--gap-lg); }

@@ -145,7 +145,7 @@
 /* 섹션 제목 (골드) */
 .story__title {
   margin-bottom: var(--gap-2xl);
-  font-family: var(--noto-serif);   /* 판타지 분위기의 명조체 */
+  font-family: var(--heir-of-light);   /* 큰 제목 글꼴 통일 (Heir of Light) */
   font-size: var(--font-h1);
   font-weight: 700;
   line-height: 1.3;

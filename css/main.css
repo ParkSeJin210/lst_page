@@ -31,7 +31,9 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: rgba(11, 13, 22, 0.18);
+  /* 글이 있는 왼쪽 아래만 은은하게 어둡게 (사진 오른쪽 성은 밝게 유지) */
+  background: linear-gradient(90deg, rgba(11, 13, 22, 0.6) 0%, rgba(11, 13, 22, 0.3) 38%, rgba(11, 13, 22, 0.05) 62%),
+              linear-gradient(to top, rgba(11, 13, 22, 0.35) 0%, rgba(11, 13, 22, 0) 45%);
 }
 
 /* 메인 배너는 일반 컨테이너(1280px)보다 넓게 배치됨 (시안: 좌측 242px) */
@@ -89,6 +91,7 @@
 @media (max-width: 767px) {
   /* 화면 높이에 맞춤 (주소창 높이를 고려한 svh 사용) */
   .hero { min-height: 100svh; --hero-text-bottom: 2rem; background: #0e2a3c; }
+  .hero::before { background: rgba(11, 13, 22, 0.15); }
   .hero__subtitle { margin-top: var(--gap-lg); }
   .hero__desc br { display: none; }
 

@@ -138,8 +138,8 @@ img.is-missing { visibility: hidden; }
 .header {
   /* ★ 헤더 색상은 여기서 한 번에 바꾸세요 */
   --header-bg: rgba(11, 13, 22, 0.92);           /* 헤더 배경 */
-  --start-bg: linear-gradient(135deg, rgba(99, 127, 174, 0.92), rgba(48, 36, 63, 0.92));      /* GAME START */
-  --start-bg-hover: linear-gradient(135deg, rgba(198, 164, 106, 0.95), rgba(108, 24, 32, 0.9)); /* GAME START 호버 */
+  --start-bg: linear-gradient(135deg, rgba(198, 164, 106, 0.22), rgba(11, 13, 22, 0.92) 70%);   /* GAME START : 어두운 바탕에 은은한 금빛 */
+  --start-bg-hover: linear-gradient(135deg, var(--lst-1750-2), var(--accent-gold));               /* GAME START 호버 : 금색으로 채움 */
 
   position: sticky;          /* 스크롤해도 화면 위에 붙어 있음 */
   top: 0;
@@ -225,12 +225,17 @@ img.is-missing { visibility: hidden; }
   font-size: var(--font-header-logo);
   line-height: 1;
   letter-spacing: 0.02em;
-  color: var(--white);
+  color: var(--lst-1750);                            /* 금색 글씨 */
   background: var(--start-bg);
+  border-left: 1px solid rgba(198, 164, 106, 0.55);  /* 금색 세로 선 */
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
-  transition: background var(--transition);
+  transition: background var(--transition), color var(--transition);
 }
-.header__start:hover { background: var(--start-bg-hover); }
+.header__start:hover {
+  color: var(--lst-main);
+  background: var(--start-bg-hover);
+  text-shadow: none;
+}
 
 /* ---------- 메인 페이지 : 사진 위에 겹치는 투명 헤더 ---------- */
 .header--overlay {
